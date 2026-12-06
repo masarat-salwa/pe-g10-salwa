@@ -197,7 +197,7 @@
         <div class="panel">
           <div class="kicker">خريطة الوحدات</div>
           <h1>تجوّلي في الملعب التعليمي</h1>
-          <p>اضغطي على المحطة لفتح درس الوحدة وصفحات الكتاب.</p>
+          <p>اضغط على المحطة لفتح درس الوحدة وصفحات الكتاب.</p>
           <div class="map-view">
             <img class="bg" src="assets/art/maps.jpg" alt="خريطة الملعب التعليمي">
             ${pins.map((p,i) => {
@@ -345,7 +345,7 @@
       </div>` + data.map((it,i)=>`<p><b>${i+1}.</b> ${it.q} <span style="border-bottom:1px dotted #333;min-width:160px;display:inline-block"></span></p>`).join("");
     }
     return `<section class="ws-copy" data-copy="${suffix}">${head}${body}
-      <p class="muted" style="font-size:13px;margin-top:8px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات</p>
+      <p class="muted" style="font-size:13px;margin-top:8px">إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر — ثانوية سلوى - نظام المسارات</p>
     </section>`;
   }
 

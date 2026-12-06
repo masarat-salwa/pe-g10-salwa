@@ -1,10 +1,10 @@
 window.PEGames = (function(){
   const GAMES = [
-    {id:"memory", title:"ذاكرة المهارات", desc:"اقلبي بطاقتين متطابقتين: اسم المهارة وصورتها.", icon:"icons/memory-cards.png"},
-    {id:"match", title:"صلي المهارة بمفهومها", desc:"اسحبي أو اختاري المفهوم الصحيح لكل مهارة من الكتاب.", icon:"icons/match-board.png"},
-    {id:"steps", title:"رتّبي الخطوات الفنية", desc:"رتّبي خطوات المهارة بالترتيب الصحيح من الدليل التعليمي.", icon:"icons/serve-seq.png"},
+    {id:"memory", title:"ذاكرة المهارات", desc:"اقلب بطاقتين متطابقتين: اسم المهارة وصورتها.", icon:"icons/memory-cards.png"},
+    {id:"match", title:"صلي المهارة بمفهومها", desc:"اسحب أو اختر المفهوم الصحيح لكل مهارة من الكتاب.", icon:"icons/match-board.png"},
+    {id:"steps", title:"رتّب الخطوات الفنية", desc:"رتّب خطوات المهارة بالترتيب الصحيح من الدليل التعليمي.", icon:"icons/serve-seq.png"},
     {id:"errors", title:"الأخطاء الشائعة", desc:"حدّدي الخطأ الشائع في أداء المهارة.", icon:"icons/cards.png"},
-    {id:"positions", title:"المراكز والدوران", desc:"ضعي كل مركز في مكانه على الملعب حسب الكتاب.", icon:"icons/court-dots.png"},
+    {id:"positions", title:"المراكز والدوران", desc:"ضع كل مركز في مكانه على الملعب حسب الكتاب.", icon:"icons/court-dots.png"},
     {id:"quiz", title:"اختبار سريع", desc:"أسئلة من الكتاب مع الدرجة وإعادة المحاولة.", icon:"icons/quiz-badge.png"}
   ];
 
@@ -54,7 +54,7 @@ window.PEGames = (function(){
     });
     cards = shuffle(cards);
     let open=[], lock=false, found=0;
-    root.innerHTML = shell("ذاكرة المهارات", `<p id="memStat">اقلبي بطاقتين.</p><div class="game-board mem" id="memBoard"></div>`);
+    root.innerHTML = shell("ذاكرة المهارات", `<p id="memStat">اقلب بطاقتين.</p><div class="game-board mem" id="memBoard"></div>`);
     const board = $("#memBoard", root);
     cards.forEach((c,i)=>{
       const t = document.createElement("button");
@@ -76,7 +76,7 @@ window.PEGames = (function(){
           if(ok){ open.forEach(o=>o.t.classList.add("ok")); found++; }
           else { open.forEach(o=>{ o.t.classList.remove("on"); o.t.innerHTML="<span>?</span>"; }); }
           open=[]; lock=false;
-          if(found===pick.length) $("#memStat",root).innerHTML = `<span class="ok-msg">أحسنتِ! وجدتِ كل الأزواج.</span> <button class="btn" type="button" id="retry">إعادة المحاولة</button>`;
+          if(found===pick.length) $("#memStat",root).innerHTML = `<span class="ok-msg">أحسنت! وجدت كل الأزواج.</span> <button class="btn" type="button" id="retry">إعادة المحاولة</button>`;
           const r=$("#retry",root); if(r) r.onclick=()=>memory(root);
         }, 700);
       }
@@ -93,7 +93,7 @@ window.PEGames = (function(){
     const area = $("#matchArea", root);
     items.forEach((s,i)=>{
       const opts = `<select data-i="${i}">
-        <option value="">— اختاري المفهوم —</option>
+        <option value="">— اختر المفهوم —</option>
         ${bank.map((c,j)=>`<option value="${j}">${c}</option>`).join("")}
       </select>`;
       const row = document.createElement("div");
@@ -105,7 +105,7 @@ window.PEGames = (function(){
         const val = bank[+e.target.value];
         const res = row.querySelector(".res");
         if(val===s.concept){ res.innerHTML='<span class="ok-msg">إجابة صحيحة</span>'; e.target.disabled=true; score++; }
-        else res.innerHTML='<span class="no-msg">راجعي مفهوم المهارة في الكتاب</span>';
+        else res.innerHTML='<span class="no-msg">راجع مفهوم المهارة في الكتاب</span>';
         done++;
         if(score===items.length){
           const d=document.createElement("p");
@@ -124,9 +124,9 @@ window.PEGames = (function(){
     const vis = (PE.visuals[s.id]&&PE.visuals[s.id].steps) || s.steps.map((t,i)=>({cap:t,img:null,i}));
     const order = vis.map((st,i)=>({t:st.cap||s.steps[i], img:st.img, i}));
     let cur = shuffle(order);
-    root.innerHTML = shell("رتّبي الخطوات الفنية", `
+    root.innerHTML = shell("رتّب الخطوات الفنية", `
       <p>مهارة: <b>${s.title}</b> (ص ${s.page})</p>
-      <p class="muted">اضغطي صورتين لتبديل مكانهما، حتى يصير ترتيب الخطوات صحيحًا.</p>
+      <p class="muted">اضغط صورتين لتبديل مكانهما، حتى يصير ترتيب الخطوات صحيحًا.</p>
       <div id="stList" class="step-grid play"></div>
       <div class="actions"><button class="btn" type="button" id="stCheck">تحقّق</button></div>
       <p id="stRes"></p>`);
@@ -176,7 +176,7 @@ window.PEGames = (function(){
         b.classList.add(ok?"ok":"no");
         $("#erRes",root).innerHTML = ok
           ? `<span class="ok-msg">صحيح. من أخطاء الكتاب: ${s.errors.join("، ")}</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`
-          : `<span class="no-msg">ليست هذه. حاول مرة أخرى أو انتقلي لسؤال جديد.</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`;
+          : `<span class="no-msg">ليست هذه. حاول مرة أخرى أو انتقل لسؤال جديد.</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`;
         $("#erN",root).onclick=()=>errors(root);
       };
       box.appendChild(b);
@@ -189,7 +189,7 @@ window.PEGames = (function(){
     let left = names.map(p=>p.n);
     root.innerHTML = shell("المراكز والدوران", `
       <p>حسب الكتاب (ص 29): 1 خلفي أيمن، 2 أمامي أيمن، 3 أمامي أوسط، 4 أمامي أيسر، 5 خلفي أيسر، 6 خلفي أوسط.</p>
-      <p>اختاري المركز من البنك ثم اضغطي خليته على ملعب سلوى (أسفل الشبكة).</p>
+      <p>اختر المركز من البنك ثم اضغط خليته على ملعب سلوى (أسفل الشبكة).</p>
       <div id="posBank" class="actions"></div>
       <div class="rot-grid" id="posGrid" style="grid-template-areas:'a4 a3 a2' 'a5 a6 a1'">
         ${[4,3,2,5,6,1].map(n=>`<div class="rot-cell ${n<=4&&n>=2?'front':''}" data-n="${n}" style="grid-area:a${n}"><span class="n">${n}</span><span class="nm">؟</span></div>`).join("")}
@@ -253,7 +253,7 @@ window.PEGames = (function(){
       if(i>=qs.length){
         root.innerHTML = shell("اختبار سريع", `
           <p class="score-banner">درجتك: ${score} / ${qs.length}</p>
-          <p>${score>=6?"أداء ممتاز، راجعي فقط ما أخطأت فيه من صفحات الكتاب.":"راجعي الشروح وصفحات الكتاب المشار إليها، ثم أعيدي المحاولة."}</p>
+          <p>${score>=6?"أداء ممتاز، راجع فقط ما أخطأت فيه من صفحات الكتاب.":"راجع الشروح وصفحات الكتاب المشار إليها، ثم أعد المحاولة."}</p>
           <button class="btn" type="button" id="qRetry">إعادة المحاولة</button>`);
         $("#qRetry",root).onclick=()=>quiz(root);
         return;
