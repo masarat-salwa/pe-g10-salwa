@@ -1,10 +1,10 @@
 window.PEGames = (function(){
   const GAMES = [
-    {id:"memory", title:"ذاكرة المهارات", desc:"اقلب بطاقتين متطابقتين: اسم المهارة وصورتها.", icon:"icons/memory-cards.png"},
-    {id:"match", title:"صلي المهارة بمفهومها", desc:"اسحب أو اختر المفهوم الصحيح لكل مهارة من الكتاب.", icon:"icons/match-board.png"},
-    {id:"steps", title:"رتّب الخطوات الفنية", desc:"رتّب خطوات المهارة بالترتيب الصحيح من الدليل التعليمي.", icon:"icons/serve-seq.png"},
+    {id:"memory", title:"ذاكرة المهارات", desc:"اقلبي بطاقتين متطابقتين: اسم المهارة وصورتها.", icon:"icons/memory-cards.png"},
+    {id:"match", title:"صل المهارة بمفهومها", desc:"اسحب أو اختر المفهوم الصحيح لكل مهارة من الكتاب.", icon:"icons/match-board.png"},
+    {id:"steps", title:"رتّبي الخطوات الفنية", desc:"رتّبي خطوات المهارة بالترتيب الصحيح من الدليل التعليمي.", icon:"icons/serve-seq.png"},
     {id:"errors", title:"الأخطاء الشائعة", desc:"حدّدي الخطأ الشائع في أداء المهارة.", icon:"icons/cards.png"},
-    {id:"positions", title:"المراكز والدوران", desc:"ضع كل مركز في مكانه على الملعب حسب الكتاب.", icon:"icons/court-dots.png"},
+    {id:"positions", title:"المراكز والدوران", desc:"ضعي كل مركز في مكانه على الملعب حسب الكتاب.", icon:"icons/court-dots.png"},
     {id:"quiz", title:"اختبار سريع", desc:"أسئلة من الكتاب مع الدرجة وإعادة المحاولة.", icon:"icons/quiz-badge.png"}
   ];
 
@@ -54,7 +54,7 @@ window.PEGames = (function(){
     });
     cards = shuffle(cards);
     let open=[], lock=false, found=0;
-    root.innerHTML = shell("ذاكرة المهارات", `<p id="memStat">اقلب بطاقتين.</p><div class="game-board mem" id="memBoard"></div>`);
+    root.innerHTML = shell("ذاكرة المهارات", `<p id="memStat">اقلبي بطاقتين.</p><div class="game-board mem" id="memBoard"></div>`);
     const board = $("#memBoard", root);
     cards.forEach((c,i)=>{
       const t = document.createElement("button");
@@ -88,7 +88,7 @@ window.PEGames = (function(){
     const items = shuffle(PE.skills).slice(0,6);
     const bank = shuffle(items.map(s=>s.concept));
     let score=0, done=0;
-    root.innerHTML = shell("صلي المهارة بمفهومها", `
+    root.innerHTML = shell("صل المهارة بمفهومها", `
       <div id="matchArea"></div>`);
     const area = $("#matchArea", root);
     items.forEach((s,i)=>{
@@ -124,7 +124,7 @@ window.PEGames = (function(){
     const vis = (PE.visuals[s.id]&&PE.visuals[s.id].steps) || s.steps.map((t,i)=>({cap:t,img:null,i}));
     const order = vis.map((st,i)=>({t:st.cap||s.steps[i], img:st.img, i}));
     let cur = shuffle(order);
-    root.innerHTML = shell("رتّب الخطوات الفنية", `
+    root.innerHTML = shell("رتّبي الخطوات الفنية", `
       <p>مهارة: <b>${s.title}</b> (ص ${s.page})</p>
       <p class="muted">اضغط صورتين لتبديل مكانهما، حتى يصير ترتيب الخطوات صحيحًا.</p>
       <div id="stList" class="step-grid play"></div>
@@ -176,7 +176,7 @@ window.PEGames = (function(){
         b.classList.add(ok?"ok":"no");
         $("#erRes",root).innerHTML = ok
           ? `<span class="ok-msg">صحيح. من أخطاء الكتاب: ${s.errors.join("، ")}</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`
-          : `<span class="no-msg">ليست هذه. حاول مرة أخرى أو انتقل لسؤال جديد.</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`;
+          : `<span class="no-msg">ليست هذه. حاول مرة أخرى أو انتقلي لسؤال جديد.</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`;
         $("#erN",root).onclick=()=>errors(root);
       };
       box.appendChild(b);

@@ -1,4 +1,4 @@
-/* تطبيق مخزن المعدات الرياضية — ثانوية سلوى */
+/* تطبيق التربية البدنية — الكرة الطائرة — ثانوية سلوى */
 (function(){
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -9,13 +9,11 @@
 
   const MAIN_NAV = [
     {hash:"#book", label:"الكتاب التفاعلي"},
-    {hash:"#moves", label:"شرح الحركات"},
-    {hash:"#sim", label:"ألعاب المباراة"},
+    {hash:"#sim", label:"محاكاة المباراة"},
     {hash:"#games", label:"الألعاب"},
     {hash:"#worksheets", label:"أوراق العمل"}
   ];
 
-  const MOVE_LINK = {u2:"ready", u3:"serve_under", u4:"block1", u5:"sidestep"};
   function parseHash(){
     const h = (location.hash || "#home").replace(/^#/, "");
     const [page, ...rest] = h.split("/");
@@ -28,6 +26,20 @@
   }
 
   function renderNav(active, mode){
+    if(mode === "sim"){
+      const tabs = [
+        {hash:"#sim", label:"مباراة كاملة", id:"full"},
+        {hash:"#sim/serve", label:"تدريب الإرسال", id:"serve"},
+        {hash:"#sim/block", label:"حائط الصد", id:"block"},
+        {hash:"#sim/rotation", label:"مراكز الدوران", id:"rotation"}
+      ];
+      const cur = location.hash || "#sim";
+      nav.innerHTML =
+        `<a class="ico-btn" href="#home" title="الرئيسية">⌂</a>` +
+        `<button class="ico-btn muted" type="button" title="بدون صوت" aria-label="بدون صوت">🔇</button>` +
+        tabs.map(t => `<a href="${t.hash}" class="${(cur===t.hash || (t.hash==="#sim" && (cur==="#sim"||cur==="#sim/full"))) ? "active":""}">${t.label}</a>`).join("");
+      return;
+    }
     nav.innerHTML = MAIN_NAV.map(n =>
       `<a href="${n.hash}" class="${active===n.hash.slice(1) ? "active":""}">${n.label}</a>`
     ).join("") +
@@ -44,7 +56,7 @@
 
   /* ---------- HOME ---------- */
   function renderHome(){
-    setBrand("التربية البدنية — مخزن المعدات الرياضية", "ثانوية سلوى — نظام المسارات");
+    setBrand("التربية البدنية — الكرة الطائرة", "ثانوية سلوى — نظام المسارات");
     renderNav("home");
     app.innerHTML = `
       <section class="home">
@@ -89,7 +101,6 @@
           <p class="muted">من كتاب التربية البدنية PE 101 — الصفحات ${u.pages.join("، ")}</p>
           ${body}
           <div class="actions">
-            ${MOVE_LINK[u.id] ? `<a class="btn" href="#moves/${MOVE_LINK[u.id]}">عرض الحركة بالسكرول</a>` : ""}
             ${pageBtns}
             <a class="btn ghost" href="#maps">الخريطة التفاعلية</a>
             <a class="btn ghost" href="#home">عودة للمخزن</a>
@@ -176,7 +187,7 @@
                 <p>الصفحات ${u.pages.join("، ")}</p>
               </a>`).join("")}
           </div>
-          <div class="actions"><a class="btn" href="#moves">شرح الحركات بالسكرول</a><a class="btn ghost" href="#home">الرئيسية</a></div>
+          <div class="actions"><a class="btn ghost" href="#home">الرئيسية</a></div>
         </div>
       </div>`;
   }
@@ -345,7 +356,7 @@
       </div>` + data.map((it,i)=>`<p><b>${i+1}.</b> ${it.q} <span style="border-bottom:1px dotted #333;min-width:160px;display:inline-block"></span></p>`).join("");
     }
     return `<section class="ws-copy" data-copy="${suffix}">${head}${body}
-      <p class="muted" style="font-size:13px;margin-top:8px">إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر — ثانوية سلوى - نظام المسارات</p>
+      <p class="muted" style="font-size:13px;margin-top:8px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p>
     </section>`;
   }
 
@@ -365,24 +376,17 @@
   /* ---------- ROUTER ---------- */
   function route(){
     const {page, rest} = parseHash();
-    if(window.PEMoves) PEMoves.stop();
-    if(window.PESim && PESim.stop) PESim.stop();
     if(page==="home" || page===""){ renderHome(); return; }
     if(page==="unit"){ renderUnit(rest[0]); return; }
     if(page==="book"){ renderBook(rest[0]); return; }
-    if(page==="moves"){
-      setBrand("شرح الحركات والوقفات", "التربية البدنية — نظام المسارات");
-      renderNav("moves");
-      if(window.PEMoves) PEMoves.mount(app, rest[0]);
-      return;
-    }
     if(page==="lessons"){ renderLessons(); return; }
     if(page==="maps"){ renderMaps(); return; }
     if(page==="worksheets"){ renderWorksheets(rest[0]); return; }
     if(page==="sim"){
-      setBrand("ألعاب الكرة الطائرة", "التربية البدنية — نظام المسارات");
-      renderNav("sim");
-      if(window.PESim) PESim.mount(app, rest[0]);
+      setBrand("محاكاة مباراة الكرة الطائرة", "التربية البدنية — نظام المسارات");
+      renderNav("sim","sim");
+      const mode = rest[0] || "full";
+      if(window.PESim) PESim.mount(app, mode);
       return;
     }
     if(page==="games"){
