@@ -1,4 +1,4 @@
-/* تطبيق التربية البدنية — الكرة الطائرة — ثانوية سلوى */
+/* تطبيق مخزن المعدات الرياضية — ثانوية سلوى */
 (function(){
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -54,22 +54,181 @@
     }
   }
 
-  /* ---------- HOME ---------- */
+  /* ---------- HOME (Sunny Gym + Scrollytelling Editorial) ---------- */
+  let homeScrollFn = null;
   function renderHome(){
-    setBrand("التربية البدنية — الكرة الطائرة", "ثانوية سلوى — نظام المسارات");
+    if(homeScrollFn){ app.removeEventListener("scroll", homeScrollFn); homeScrollFn = null; }
+    setBrand("التربية البدنية — مخزن المعدات الرياضية", "ثانوية سلوى — نظام المسارات");
     renderNav("home");
+    const rallyStages = [
+      {n:"01", en:"SERVE", title:"الإرسال", desc:"بدء التداول من خلف خط النهاية خلال 8 ثوانٍ من صافرة الحكم الأول.", img:"assets/art/seq/serve_over-4.jpg", unit:"u3", score:"24 — 23"},
+      {n:"02", en:"RECEIVE", title:"الاستقبال من أسفل", desc:"امتصاص سرعة الكرة بالساعدين المتلاصقين وتوجيهها نحو المُعدّة.", img:"assets/art/seq/receive-4.jpg", unit:"u2", score:"24 — 23"},
+      {n:"03", en:"SET", title:"الإعداد (التمرير من أعلى)", desc:"تشكيل مثلث الإبهامين والسبابتين فوق الجبهة لتهيئة الهجوم بدقة.", img:"assets/art/seq/set-3.jpg", unit:"u2", score:"24 — 23"},
+      {n:"04", en:"ATTACK", title:"الضرب الساحق", desc:"الاقتراب بثلاث خطوات، الارتقاء العمودي، وضرب الكرة في أعلى نقطة.", img:"assets/art/seq/spike-3.jpg", unit:"u3", score:"25 — 23"},
+      {n:"05", en:"BLOCK & POINT", title:"حائط الصد وحسم النقطة", desc:"اعتراض الهجمة فوق الحافة العليا للشبكة دون لمسها وحسم الشوط.", img:"assets/art/seq/block-4.jpg", unit:"u4", score:"26 — 23"}
+    ];
+    const principles = [
+      {title:"لا تدع الكرة تسقط", desc:"وقفة الاستعداد المنخفضة والدفاع بالساعدين هما أساس استمرار اللعب.", img:"assets/art/seq/defense-3.jpg", cap:"الدفاع عن الملعب — ص 27"},
+      {title:"ثلاث لمسات، فريق واحد", desc:"استقبال متقن، إعداد دقيق أمام الجبهة، ثم ضربة هجومية حاسمة.", img:"assets/art/seq/set-3.jpg", cap:"التمرير من أعلى (الإعداد) — ص 22"},
+      {title:"اللعب فوق الشبكة", desc:"حائط الصد والضرب الساحق يصنعان الفارق في نقاط الحسم.", img:"assets/art/seq/block-4.jpg", cap:"حائط الصد — ص 26"}
+    ];
+    const unitThumbs = {u1:"seq/hist-3.jpg", u2:"seq/ready-3.jpg", u3:"seq/spike-3.jpg", u4:"seq/block-4.jpg", u5:"seq/pos-6.jpg"};
+
     app.innerHTML = `
-      <section class="home">
-        <img class="home-bg" src="assets/art/home.jpg" alt="مخزن المعدات الرياضية المشمس">
-        <div class="hotspots">
-          ${PE.units.map(u => `
-            <a class="hotspot" href="#unit/${u.id}" style="left:${u.x};top:${u.y}">
-              <span>${u.title}</span>
-              <span class="num">${u.num}</span>
-              <i class="pin" style="left:70%;top:100%;margin-top:6px"></i>
-            </a>`).join("")}
-        </div>
-      </section>`;
+      <div class="aw-page">
+        <!-- 1. مخزن المعدات الرياضية المشمس التفاعلي -->
+        <section class="home aw-hero-gym">
+          <img class="home-bg" src="assets/art/home.jpg" alt="مخزن المعدات الرياضية المشمس">
+          <div class="hotspots">
+            ${PE.units.map(u => `
+              <a class="hotspot" href="#unit/${u.id}" style="left:${u.x};top:${u.y}">
+                <span>${u.title}</span>
+                <span class="num">${u.num}</span>
+                <i class="pin" style="left:70%;top:100%;margin-top:6px"></i>
+              </a>`).join("")}
+          </div>
+          <div class="aw-hero-dock">
+            <div class="aw-dock-info">
+              <span class="aw-tag">دليل الكرة الطائرة · يعمل 100% دون إنترنت</span>
+              <h1>مخزن المعدات الرياضية</h1>
+              <p>اضغطي على أي محطة في المخزن أعلاه، أو مرّري للأسفل لاستعراض تشريح الهجمة والمهارات.</p>
+            </div>
+            <div class="aw-dock-actions">
+              <a class="btn" href="#book/19">الكتاب التفاعلي (31 ص)</a>
+              <a class="btn orange" href="#sim">محاكاة المباراة</a>
+              <a class="btn ghost" href="#games">الألعاب</a>
+              <a class="btn ghost" href="#worksheets">أوراق العمل</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. مبادئ اللعبة التفاعلية -->
+        <section class="aw-sec">
+          <div class="aw-container aw-ed-grid">
+            <div class="aw-ed-list" id="awEdList">
+              <div class="kicker">أساسيات اللعب الجماعي</div>
+              <h2>ثلاث لمسات، ستة لاعبين، فريق واحد</h2>
+              ${principles.map((p,i)=>`
+                <div class="aw-ed-card ${i===0?"active":""}" data-i="${i}">
+                  <b>${p.title}</b>
+                  <p>${p.desc}</p>
+                </div>`).join("")}
+            </div>
+            <figure class="aw-ed-fig">
+              <img id="awEdImg" src="${principles[0].img}" alt="${principles[0].title}">
+              <figcaption id="awEdCap">${principles[0].cap}</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 3. تشريح الهجمة بالتمرير (Scrollytelling) -->
+        <section class="aw-rally-wrap" id="awRallyWrap">
+          <div class="aw-rally-pin">
+            <div class="aw-container aw-rally-top">
+              <div>
+                <div class="kicker">مرّري للأسفل لتتبع مسار الكرة</div>
+                <h2>تشريح الهجمة (5 مراحل)</h2>
+              </div>
+              <div class="aw-scoreboard">
+                <span class="team s">سلوى</span>
+                <b id="awRallyScore">24 — 23</b>
+                <span class="team h">حولي</span>
+                <small id="awRallyCounter">01 / 05</small>
+              </div>
+            </div>
+            <div class="aw-rally-track" id="awRallyTrack">
+              ${rallyStages.map(st=>`
+                <article class="aw-rally-card">
+                  <div class="aw-rc-media">
+                    <img src="${st.img}" alt="${st.title}">
+                    <span class="aw-rc-badge">${st.n} · ${st.en}</span>
+                  </div>
+                  <div class="aw-rc-body">
+                    <h3>${st.title}</h3>
+                    <p>${st.desc}</p>
+                    <a class="btn ghost" href="#unit/${st.unit}">شرح المهارة من الكتاب ←</a>
+                  </div>
+                </article>`).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. وحدات المنهج الخمس -->
+        <section class="aw-sec aw-alt-bg">
+          <div class="aw-container">
+            <div class="kicker">منهج التربية البدنية PE 101</div>
+            <h2>وحدات الكرة الطائرة الخمس</h2>
+            <div class="grid-cards">
+              ${PE.units.map(u=>`
+                <a class="card vis-card" href="#unit/${u.id}">
+                  <img class="card-thumb" src="assets/art/${unitThumbs[u.id]}" alt="${u.title}">
+                  <span class="kicker">الوحدة ${u.num}</span>
+                  <b>${u.title}</b>
+                  <p>صفحات الكتاب: ${u.pages.join("، ")}</p>
+                </a>`).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. أرقام الملعب والختام -->
+        <section class="aw-sec aw-finale-light">
+          <div class="aw-container">
+            <div class="aw-stats-row">
+              <div class="aw-stat-box"><b>18 × 9 م</b><span>أبعاد ملعب الكرة الطائرة</span></div>
+              <div class="aw-stat-box"><b>2.24 م</b><span>ارتفاع الشبكة للسيدات</span></div>
+              <div class="aw-stat-box"><b>8 ثوانٍ</b><span>الزمن المسموح لتنفيذ الإرسال</span></div>
+              <div class="aw-stat-box"><b>25 نقطة</b><span>للفوز بالشوط بفارق نقطتين</span></div>
+            </div>
+            <div class="aw-finale-banner">
+              <img src="assets/art/sprites/salwa_spike.png" alt="لاعبة ثانوية سلوى" class="aw-mascot">
+              <div>
+                <h2>جاهزة للتطبيق العملي والاختبار؟</h2>
+                <p>استكشفي الخريطة التفاعلية للملعب، نافسي في محاكاة المباراة، أو اطبعي أوراق العمل مباشرة.</p>
+                <div class="actions">
+                  <a class="btn" href="#maps">الخريطة التفاعلية</a>
+                  <a class="btn orange" href="#sim">ابدئي المحاكاة</a>
+                  <a class="btn ghost" href="#lessons">فهرس الدروس</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>`;
+
+    /* تفاعل قائمة المبادئ */
+    const edImg = $("#awEdImg", app), edCap = $("#awEdCap", app);
+    $$("#awEdList .aw-ed-card", app).forEach(card => {
+      const show = () => {
+        $$("#awEdList .aw-ed-card", app).forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        const p = principles[+card.dataset.i];
+        edImg.src = p.img; edCap.textContent = p.cap;
+      };
+      card.addEventListener("mouseenter", show);
+      card.addEventListener("click", show);
+    });
+
+    /* تحريك المسار الأفقي مع التمرير داخل #app */
+    const wrap = $("#awRallyWrap", app);
+    const track = $("#awRallyTrack", app);
+    const scoreEl = $("#awRallyScore", app);
+    const countEl = $("#awRallyCounter", app);
+    homeScrollFn = () => {
+      if(window.innerWidth <= 860 || !wrap || !track) return;
+      const appRect = app.getBoundingClientRect();
+      const wrapRect = wrap.getBoundingClientRect();
+      const relTop = wrapRect.top - appRect.top;
+      const total = wrap.offsetHeight - app.clientHeight;
+      if(total <= 0) return;
+      const prog = Math.max(0, Math.min(1, -relTop / total));
+      const maxShift = Math.max(0, track.scrollWidth - app.clientWidth + 48);
+      track.style.transform = `translate3d(${prog * maxShift}px, 0, 0)`;
+      const idx = Math.min(4, Math.floor(prog * 5));
+      if(scoreEl) scoreEl.textContent = rallyStages[idx].score;
+      if(countEl) countEl.textContent = `0${idx+1} / 05`;
+    };
+    app.addEventListener("scroll", homeScrollFn, {passive:true});
+    homeScrollFn();
   }
 
   /* ---------- UNIT LESSON ---------- */
@@ -208,7 +367,7 @@
         <div class="panel">
           <div class="kicker">خريطة الوحدات</div>
           <h1>تجوّلي في الملعب التعليمي</h1>
-          <p>اضغط على المحطة لفتح درس الوحدة وصفحات الكتاب.</p>
+          <p>اضغطي على المحطة لفتح درس الوحدة وصفحات الكتاب.</p>
           <div class="map-view">
             <img class="bg" src="assets/art/maps.jpg" alt="خريطة الملعب التعليمي">
             ${pins.map((p,i) => {
@@ -356,7 +515,7 @@
       </div>` + data.map((it,i)=>`<p><b>${i+1}.</b> ${it.q} <span style="border-bottom:1px dotted #333;min-width:160px;display:inline-block"></span></p>`).join("");
     }
     return `<section class="ws-copy" data-copy="${suffix}">${head}${body}
-      <p class="muted" style="font-size:13px;margin-top:8px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p>
+      <p class="muted" style="font-size:13px;margin-top:8px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات</p>
     </section>`;
   }
 
@@ -397,6 +556,28 @@
     }
     renderHome();
   }
+
+
+  /* ---------- PRELOADER 00 -> 25 ---------- */
+  (function(){
+    const el = document.getElementById("awLoader");
+    const num = document.getElementById("awLoaderNum");
+    const bar = document.getElementById("awLoaderBar");
+    if(!el) return;
+    if(sessionStorage.getItem("pe_salwa_loaded")){ el.remove(); return; }
+    let n = 0;
+    const timer = setInterval(() => {
+      n++;
+      if(num) num.textContent = String(n).padStart(2, "0");
+      if(bar) bar.style.width = (n / 25 * 100) + "%";
+      if(n >= 25){
+        clearInterval(timer);
+        sessionStorage.setItem("pe_salwa_loaded", "1");
+        setTimeout(() => el.classList.add("hide"), 150);
+        setTimeout(() => el.remove(), 950);
+      }
+    }, 32);
+  })();
 
   window.addEventListener("hashchange", route);
   if(!location.hash) location.hash = "#home";

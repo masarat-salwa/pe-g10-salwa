@@ -4,23 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="description" content="التربية البدنية PE 101 — الكرة الطائرة، ثانوية سلوى نظام المسارات. كتاب تفاعلي ومحاكاة مباراة تعمل دون اتصال.">
-<title>التربية البدنية — الكرة الطائرة | ثانوية سلوى</title>
+<title>التربية البدنية — مخزن المعدات الرياضية | ثانوية سلوى</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<!-- شاشة عداد الشوط 00 -> 25 بألوان ثانوية سلوى -->
+<div class="aw-loader" id="awLoader" aria-hidden="true">
+  <div class="aw-loader-badge">التربية البدنية · PE 101</div>
+  <div class="aw-loader-num" id="awLoaderNum">00</div>
+  <div class="aw-loader-sub">ثانوية سلوى — نظام المسارات</div>
+  <div class="aw-loader-track"><i id="awLoaderBar"></i></div>
+</div>
+
 <header class="topbar" id="topbar">
   <div class="brand">
-    <img class="logo" src="assets/img/logo.png" alt="شعار ثانوية سلوى">
-    <div class="brand-text">
-      <b id="brandTitle">التربية البدنية — الكرة الطائرة</b>
-      <span id="brandSub">ثانوية سلوى — نظام المسارات</span>
-    </div>
+    <a href="#home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <img class="logo" src="assets/img/logo.png" alt="شعار ثانوية سلوى">
+      <div class="brand-text">
+        <b id="brandTitle">التربية البدنية — مخزن المعدات الرياضية</b>
+        <span id="brandSub">ثانوية سلوى — نظام المسارات</span>
+      </div>
+    </a>
   </div>
   <nav class="nav-pills" id="nav"></nav>
 </header>
 <main id="app"></main>
-<footer class="site-footer">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></footer>
+<footer class="site-footer">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات</footer>
 <script src="js/data.js"></script>
 <script src="js/games.js"></script>
 <script src="js/sim.js"></script>

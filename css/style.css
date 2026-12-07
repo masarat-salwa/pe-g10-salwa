@@ -350,38 +350,136 @@ body.board .site-footer{font-size:18px}
   background:#eaf2f8;border-radius:0;
 }
 
-/* ===== Phone fixes (added): header, home hotspots, match game, fit-to-screen simulation ===== */
-@media (max-width:700px){
-  .topbar{flex-direction:column;align-items:stretch;gap:6px;padding:6px 10px;min-height:0}
-  .brand{min-width:0;gap:8px}
-  .brand-text{min-width:0}
-  .brand-text b{font-size:15px;line-height:1.3}
-  .brand-text span{font-size:11px}
-  .logo{width:34px;height:34px;flex-shrink:0}
-  .nav-pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:2px;scrollbar-width:none}
-  .nav-pills::-webkit-scrollbar{display:none}
-  .nav-pills a,.nav-pills button,.pill-btn{flex:0 0 auto;white-space:nowrap;font-size:13px;padding:5px 10px}
-  /* home: hotspots become a tidy list over the picture */
-  .home{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;height:auto}
-  .hotspots{position:relative;inset:auto;display:flex;flex-direction:column;gap:8px;padding:150px 12px 14px}
-  .hotspot{position:relative;left:auto!important;top:auto!important;direction:rtl;width:100%;white-space:normal;font-size:14px;padding:6px 10px}
-  .hotspot .pin{display:none}
-  /* match game */
-  .match-row{gap:8px}
-  .match-row img{width:84px;height:64px}
-  .match-row>div{min-width:0;flex:1 1 0}
-  .match-row select,.match-row .res{max-width:100%;width:100%}
-  /* simulation: court first, scoreboard + gauge side by side, compact */
-  .sim-body{gap:6px;padding:6px}
-  .court-box{order:-1}
-  .sim-body>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch}
-  .sim-body>div:first-child .side-card{margin-top:0!important;padding:6px 8px}
-  .side-card h3{font-size:13px;margin-bottom:4px}
-  .gauge{width:78px;height:78px}
-  .instr{padding:6px 10px;gap:6px}
-  .instr p{font-size:14px;line-height:1.45}
-  .btn-go{font-size:14px;padding:6px 14px}
-  .skill-btn{padding:6px 8px}
-  .skill-btn img{width:30px;height:30px}
-  .site-footer{font-size:12px;padding:6px 10px}
+
+/* ==========================================================================
+   Awwwards Scrollytelling — Matched to Salwa PE Light Blue & Orange Theme
+   ========================================================================== */
+.aw-loader{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#16315c 0%,#1e4fd6 100%);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:transform .75s cubic-bezier(.77,0,.18,1);
+}
+.aw-loader.hide{transform:translateY(-100%);pointer-events:none}
+.aw-loader-badge{
+  background:rgba(255,255,255,.15);padding:6px 16px;border-radius:999px;
+  font-size:15px;font-weight:700;margin-bottom:10px;
+}
+.aw-loader-num{
+  font-family:Changa,Cairo,sans-serif;font-size:clamp(4.5rem,14vw,9.5rem);
+  font-weight:800;line-height:1;color:#ffd24c;
+}
+.aw-loader-sub{margin-top:10px;font-size:18px;opacity:.9}
+.aw-loader-track{
+  width:min(260px,70vw);height:4px;background:rgba(255,255,255,.2);
+  border-radius:99px;overflow:hidden;margin-top:18px;
+}
+.aw-loader-track i{display:block;height:100%;width:0%;background:#ffd24c;transition:width .06s linear}
+
+.aw-page{background:var(--cream);color:var(--ink)}
+.aw-hero-gym{min-height:calc(100vh - 72px);height:calc(100vh - 72px);position:relative}
+.aw-hero-dock{
+  position:absolute;bottom:18px;inset-inline:18px;z-index:5;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border:1px solid #dce6f2;border-radius:20px;padding:16px 22px;
+  box-shadow:0 12px 32px rgba(22,49,92,.18);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.aw-tag{
+  display:inline-block;background:#eef4ff;color:var(--blue);
+  font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;margin-bottom:4px;
+}
+.aw-dock-info h1{font-family:Changa,Cairo,sans-serif;font-size:24px;margin:0;color:var(--navy)}
+.aw-dock-info p{margin:2px 0 0;font-size:15px;color:#4a5d7a}
+.aw-dock-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn.orange{background:var(--orange);color:#fff}
+.btn.orange:hover{background:var(--orange-d)}
+
+.aw-sec{padding:64px 0;border-top:1px solid var(--line)}
+.aw-alt-bg{background:#fff}
+.aw-container{max-width:1160px;margin:0 auto;padding:0 20px}
+.aw-sec h2{font-family:Changa,Cairo,sans-serif;font-size:clamp(26px,3.2vw,36px);color:var(--navy);margin:4px 0 22px}
+
+.aw-ed-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.aw-ed-card{
+  background:#fff;border:2px solid var(--line);border-radius:16px;
+  padding:16px 20px;margin-bottom:12px;cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.aw-ed-card:hover,.aw-ed-card.active{
+  border-color:var(--blue);box-shadow:0 8px 22px rgba(47,109,255,.14);
+  transform:translateX(-4px);
+}
+.aw-ed-card b{display:block;font-size:20px;color:var(--navy);margin-bottom:4px}
+.aw-ed-card p{margin:0;font-size:16px;color:#4a5d7a}
+.aw-ed-fig{
+  margin:0;background:#fff;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 10px 28px rgba(22,49,92,.10);
+}
+.aw-ed-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.aw-ed-fig figcaption{padding:12px 18px;font-weight:800;color:var(--navy);background:#f7fbff;border-top:1px solid var(--line)}
+
+/* Pinned Horizontal Scrollytelling */
+.aw-rally-wrap{position:relative;height:300vh;background:linear-gradient(180deg,#eef4fb 0%,#f4f7fb 100%);border-top:1px solid var(--line)}
+.aw-rally-pin{
+  position:sticky;top:0;height:calc(100vh - 72px);
+  display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:18px 0;
+}
+.aw-rally-top{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;
+}
+.aw-rally-top h2{font-family:Changa,Cairo,sans-serif;font-size:clamp(24px,3vw,34px);color:var(--navy);margin:2px 0 0}
+.aw-scoreboard{
+  display:inline-flex;align-items:center;gap:12px;background:#fff;
+  padding:8px 18px;border-radius:16px;border:1px solid #dce6f2;
+  box-shadow:0 6px 18px rgba(22,49,92,.08);
+}
+.aw-scoreboard b{font-family:Changa,sans-serif;font-size:26px;color:var(--navy)}
+.aw-scoreboard .team{font-weight:800;font-size:15px;padding:3px 10px;border-radius:999px}
+.aw-scoreboard .team.s{background:#eef4ff;color:var(--blue)}
+.aw-scoreboard .team.h{background:#fff1e8;color:var(--orange-d)}
+.aw-scoreboard small{color:#5b6b80;font-weight:800;border-right:1px solid var(--line);padding-right:10px}
+
+.aw-rally-track{display:flex;gap:22px;padding:0 24px;will-change:transform}
+.aw-rally-card{
+  flex:0 0 min(78vw,460px);background:#fff;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 10px 26px rgba(22,49,92,.10);
+  display:flex;flex-direction:column;
+}
+.aw-rc-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dce6f2}
+.aw-rc-media img{width:100%;height:100%;object-fit:cover}
+.aw-rc-badge{
+  position:absolute;top:12px;right:12px;background:var(--navy);color:#fff;
+  padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;
+}
+.aw-rc-body{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.aw-rc-body h3{margin:0;font-size:21px;color:var(--navy)}
+.aw-rc-body p{margin:0;font-size:16px;color:#4a5d7a;line-height:1.6}
+.aw-rc-body .btn{margin-top:auto;align-self:flex-start}
+
+.aw-stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px}
+.aw-stat-box{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;
+  box-shadow:0 6px 18px rgba(22,49,92,.06);
+}
+.aw-stat-box b{display:block;font-family:Changa,sans-serif;font-size:28px;color:var(--blue)}
+.aw-stat-box span{font-size:15px;color:#4a5d7a;font-weight:700}
+
+.aw-finale-banner{
+  background:linear-gradient(135deg,#16315c 0%,#2f6dff 100%);color:#fff;
+  border-radius:24px;padding:28px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+}
+.aw-mascot{width:130px;height:auto;flex-shrink:0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.aw-finale-banner h2{color:#fff;margin:0 0 8px}
+.aw-finale-banner p{margin:0 0 18px;opacity:.92;max-width:52ch}
+.aw-finale-banner .btn.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)}
+
+@media(max-width:860px){
+  .aw-ed-grid{grid-template-columns:1fr}
+  .aw-rally-wrap{height:auto}
+  .aw-rally-pin{position:static;height:auto}
+  .aw-rally-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .aw-rally-card{scroll-snap-align:start;flex:0 0 84vw}
+  .aw-hero-dock{position:static;border-radius:0;border-inline:0}
+  .aw-hero-gym{height:auto;min-height:420px}
 }
