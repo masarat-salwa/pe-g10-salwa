@@ -91,7 +91,7 @@
             <div class="aw-dock-info">
               <span class="aw-tag">دليل الكرة الطائرة · يعمل 100% دون إنترنت</span>
               <h1>مخزن المعدات الرياضية</h1>
-              <p>اضغطي على أي محطة في المخزن أعلاه، أو مرّري للأسفل لاستعراض تشريح الهجمة والمهارات.</p>
+              <p>اضغط على أي محطة في المخزن أعلاه، أو مرّر للأسفل لاستعراض تشريح الهجمة والمهارات.</p>
             </div>
             <div class="aw-dock-actions">
               <a class="btn" href="#book/19">الكتاب التفاعلي (31 ص)</a>
@@ -126,7 +126,7 @@
           <div class="aw-rally-pin">
             <div class="aw-container aw-rally-top">
               <div>
-                <div class="kicker">مرّري للأسفل لتتبع مسار الكرة</div>
+                <div class="kicker">مرّر للأسفل لتتبع مسار الكرة</div>
                 <h2>تشريح الهجمة (5 مراحل)</h2>
               </div>
               <div class="aw-scoreboard">
@@ -183,10 +183,10 @@
               <img src="assets/art/sprites/salwa_spike.png" alt="لاعبة ثانوية سلوى" class="aw-mascot">
               <div>
                 <h2>جاهزة للتطبيق العملي والاختبار؟</h2>
-                <p>استكشفي الخريطة التفاعلية للملعب، نافسي في محاكاة المباراة، أو اطبعي أوراق العمل مباشرة.</p>
+                <p>استكشف الخريطة التفاعلية للملعب، نافس في محاكاة المباراة، أو اطبع أوراق العمل مباشرة.</p>
                 <div class="actions">
                   <a class="btn" href="#maps">الخريطة التفاعلية</a>
-                  <a class="btn orange" href="#sim">ابدئي المحاكاة</a>
+                  <a class="btn orange" href="#sim">ابدأ المحاكاة</a>
                   <a class="btn ghost" href="#lessons">فهرس الدروس</a>
                 </div>
               </div>
@@ -366,8 +366,8 @@
       <div class="page-wrap plain">
         <div class="panel">
           <div class="kicker">خريطة الوحدات</div>
-          <h1>تجوّلي في الملعب التعليمي</h1>
-          <p>اضغطي على المحطة لفتح درس الوحدة وصفحات الكتاب.</p>
+          <h1>تجوّل في الملعب التعليمي</h1>
+          <p>اضغط على المحطة لفتح درس الوحدة وصفحات الكتاب.</p>
           <div class="map-view">
             <img class="bg" src="assets/art/maps.jpg" alt="خريطة الملعب التعليمي">
             ${pins.map((p,i) => {
@@ -502,7 +502,7 @@
         "التمرير من أعلى (الإعداد)":"seq/set-3.jpg", "الإرسال من أسفل":"seq/serve_under-3.jpg",
         "الإرسال من أعلى":"seq/serve_over-4.jpg", "الضربة الهجومية من المنطقة (الأمامية - الخلفية)":"seq/spike-3.jpg",
         "حائط الصد":"seq/block-4.jpg", "الدفاع عن الملعب":"seq/defense-3.jpg" };
-      body = `<p>صِلي كل صورة بمهارتها (الخيارات مبعثرة):</p>` +
+      body = `<p>صِل كل صورة بمهارتها (الخيارات مبعثرة):</p>` +
         data.pairs.map((it,i)=>{
           const src = skillImgs[it.q] || skillImgs[it.a] || "seq/ready-3.jpg";
           return `<p class="ws-match-row"><img src="assets/art/${src}" alt=""><b>${i+1}.</b> ${it.q} …………</p>`;

@@ -406,11 +406,11 @@ window.PESim = (function(){
       const y1 = ok ? (team==="salwa"?28:70) : (state.power<45?48:10);
       flyBall(x0,y0,x1,y1, 700, 18, ()=>{
         if(!ok){
-          if(mode==="serve"){ msg("الإرسال خارج أو في الشبكة. بحسب الكتاب: قفي خلف خط النهاية، اقذفي الكرة بارتفاع مناسب، ومدّي الذراع الضاربة لضربها في أعلى نقطة. حاول مرة أخرى."); startPhase(); }
+          if(mode==="serve"){ msg("الإرسال خارج أو في الشبكة. بحسب الكتاب: قف خلف خط النهاية، اقذف الكرة بارتفاع مناسب، ومُدّ الذراع الضاربة لضربها في أعلى نقطة. حاول مرة أخرى."); startPhase(); }
           else award(other, "إرسال فاشل.");
           return;
         }
-        if(mode==="serve"){ msg("إرسال ناجح! تجاوزت الكرة الشبكة ووصلت إلى ملعب المنافس. كرري التمرين لتثبيت المهارة."); state.score.salwa++; updateScore(); startPhase(); return; }
+        if(mode==="serve"){ msg("إرسال ناجح! تجاوزت الكرة الشبكة ووصلت إلى ملعب المنافس. كرّر التمرين لتثبيت المهارة."); state.score.salwa++; updateScore(); startPhase(); return; }
         // continue rally: receive
         state.phase="receive";
         const rec = find(other, 5) || find(other, 6);
