@@ -483,3 +483,18 @@ body.board .site-footer{font-size:18px}
   .aw-hero-dock{position:static;border-radius:0;border-inline:0}
   .aw-hero-gym{height:auto;min-height:420px}
 }
+
+/* Mobile header compact (fix 2026-12) */
+@media (max-width:600px){
+  .topbar{flex-wrap:wrap;gap:4px 8px;padding:6px 8px;min-height:0}
+  .brand{min-width:0;flex:1 1 auto}
+  .brand-text{min-width:0}
+  .brand-text b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text span{font-size:11px}
+  .logo{width:34px;height:34px}
+  .nav-pills{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none}
+  .nav-pills::-webkit-scrollbar{display:none}
+  .nav-pills a,.nav-pills button,.pill-btn{font-size:13px;padding:5px 10px;white-space:nowrap;flex-shrink:0}
+  .ico-btn{width:32px;height:32px;font-size:15px;flex-shrink:0}
+  .site-footer{font-size:13px;padding:8px 10px}
+}
