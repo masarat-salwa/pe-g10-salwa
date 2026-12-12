@@ -498,3 +498,12 @@ body.board .site-footer{font-size:18px}
   .ico-btn{width:32px;height:32px;font-size:15px;flex-shrink:0}
   .site-footer{font-size:13px;padding:8px 10px}
 }
+
+/* الجوال: توزيع متدرج لنقاط الوحدات حتى لا تتداخل ولا تتجاوز عرض الشاشة */
+@media (max-width:480px){
+  .hotspots .hotspot:nth-child(1){left:3%!important;top:6%!important}
+  .hotspots .hotspot:nth-child(2){left:50%!important;top:22%!important}
+  .hotspots .hotspot:nth-child(3){left:3%!important;top:38%!important}
+  .hotspots .hotspot:nth-child(4){left:50%!important;top:54%!important}
+  .hotspots .hotspot:nth-child(5){left:3%!important;top:70%!important}
+}

@@ -1,3 +1,38 @@
+/* ===== زر الصوت: مؤثرات قصيرة للتغذية الراجعة (صحيح/خطأ) — مكتومة افتراضيًا ===== */
+(function(){
+  "use strict";
+  var KEY="pe-sound-on", on=false, ctx=null;
+  try{ on = localStorage.getItem(KEY)==="1"; }catch(e){}
+  function tone(ok){
+    if(!on) return;
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      ctx = ctx || new AC(); if(ctx.state==="suspended") ctx.resume();
+      var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+      o.type="sine"; o.frequency.setValueAtTime(ok?660:220,t); if(ok) o.frequency.setValueAtTime(880,t+0.09);
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.15,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.27);
+    }catch(e){}
+  }
+  function label(){ return on ? "إيقاف الصوت" : "تشغيل الصوت"; }
+  function btn(){ return '<button class="ico-btn'+(on?"":" muted")+'" id="muteBtn" type="button" title="'+label()+'" aria-label="'+label()+'" aria-pressed="'+(on?"false":"true")+'">'+(on?"🔊":"🔇")+'</button>'; }
+  function sync(b){ b.classList.toggle("muted",!on); b.textContent = on?"🔊":"🔇"; b.title=label(); b.setAttribute("aria-label",label()); b.setAttribute("aria-pressed", on?"false":"true"); }
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest && e.target.closest("#muteBtn"); if(!b) return;
+    on = !on; try{ localStorage.setItem(KEY, on?"1":"0"); }catch(err){}
+    sync(b); if(on) tone(true);
+  });
+  if("MutationObserver" in window){
+    new MutationObserver(function(ms){
+      if(!on) return;
+      for(var i=0;i<ms.length;i++){ var ns=ms[i].addedNodes; for(var j=0;j<ns.length;j++){ var n=ns[j]; if(n.nodeType!==1) continue;
+        if(n.matches(".ok-msg") || n.querySelector(".ok-msg")){ tone(true); return; }
+        if(n.matches(".no-msg") || n.querySelector(".no-msg")){ tone(false); return; } } }
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }
+  window.PE_SOUND = { btn: btn, play: tone, isOn: function(){ return on; } };
+})();
+
 /* تطبيق مخزن المعدات الرياضية — ثانوية سلوى */
 (function(){
   const $ = (s, r=document) => r.querySelector(s);
@@ -582,40 +617,4 @@
   window.addEventListener("hashchange", route);
   if(!location.hash) location.hash = "#home";
   else route();
-})();
-
-
-/* ===== زر الصوت: مؤثرات قصيرة للتغذية الراجعة (صحيح/خطأ) — مكتومة افتراضيًا ===== */
-(function(){
-  "use strict";
-  var KEY="pe-sound-on", on=false, ctx=null;
-  try{ on = localStorage.getItem(KEY)==="1"; }catch(e){}
-  function tone(ok){
-    if(!on) return;
-    try{
-      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
-      ctx = ctx || new AC(); if(ctx.state==="suspended") ctx.resume();
-      var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
-      o.type="sine"; o.frequency.setValueAtTime(ok?660:220,t); if(ok) o.frequency.setValueAtTime(880,t+0.09);
-      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.15,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
-      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.27);
-    }catch(e){}
-  }
-  function label(){ return on ? "إيقاف الصوت" : "تشغيل الصوت"; }
-  function btn(){ return '<button class="ico-btn'+(on?"":" muted")+'" id="muteBtn" type="button" title="'+label()+'" aria-label="'+label()+'" aria-pressed="'+(on?"false":"true")+'">'+(on?"🔊":"🔇")+'</button>'; }
-  function sync(b){ b.classList.toggle("muted",!on); b.textContent = on?"🔊":"🔇"; b.title=label(); b.setAttribute("aria-label",label()); b.setAttribute("aria-pressed", on?"false":"true"); }
-  document.addEventListener("click", function(e){
-    var b = e.target && e.target.closest && e.target.closest("#muteBtn"); if(!b) return;
-    on = !on; try{ localStorage.setItem(KEY, on?"1":"0"); }catch(err){}
-    sync(b); if(on) tone(true);
-  });
-  if("MutationObserver" in window){
-    new MutationObserver(function(ms){
-      if(!on) return;
-      for(var i=0;i<ms.length;i++){ var ns=ms[i].addedNodes; for(var j=0;j<ns.length;j++){ var n=ns[j]; if(n.nodeType!==1) continue;
-        if(n.matches(".ok-msg") || n.querySelector(".ok-msg")){ tone(true); return; }
-        if(n.matches(".no-msg") || n.querySelector(".no-msg")){ tone(false); return; } } }
-    }).observe(document.documentElement,{childList:true,subtree:true});
-  }
-  window.PE_SOUND = { btn: btn, play: tone, isOn: function(){ return on; } };
 })();
