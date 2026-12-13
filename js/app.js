@@ -14,9 +14,9 @@
       o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.27);
     }catch(e){}
   }
-  function label(){ return on ? "إيقاف الصوت" : "تشغيل الصوت"; }
-  function btn(){ return '<button class="ico-btn'+(on?"":" muted")+'" id="muteBtn" type="button" title="'+label()+'" aria-label="'+label()+'" aria-pressed="'+(on?"false":"true")+'">'+(on?"🔊":"🔇")+'</button>'; }
-  function sync(b){ b.classList.toggle("muted",!on); b.textContent = on?"🔊":"🔇"; b.title=label(); b.setAttribute("aria-label",label()); b.setAttribute("aria-pressed", on?"false":"true"); }
+  function label(){ return on ? "الصوت مفعّل (اضغط للكتم)" : "الصوت مكتوم (اضغط للتشغيل)"; }
+  function btn(){ return '<button class="ico-btn'+(on?"":" muted")+'" id="muteBtn" type="button" title="'+label()+'" aria-label="'+label()+'" aria-pressed="'+(on?"true":"false")+'">'+(on?"🔊":"🔇")+'</button>'; }
+  function sync(b){ b.classList.toggle("muted",!on); b.textContent = on?"🔊":"🔇"; b.title=label(); b.setAttribute("aria-label",label()); b.setAttribute("aria-pressed", on?"true":"false"); }
   document.addEventListener("click", function(e){
     var b = e.target && e.target.closest && e.target.closest("#muteBtn"); if(!b) return;
     on = !on; try{ localStorage.setItem(KEY, on?"1":"0"); }catch(err){}
@@ -93,7 +93,7 @@
   let homeScrollFn = null;
   function renderHome(){
     if(homeScrollFn){ app.removeEventListener("scroll", homeScrollFn); homeScrollFn = null; }
-    setBrand("التربية البدنية — مخزن المعدات الرياضية", "ثانوية سلوى — نظام المسارات");
+    setBrand("التربية البدنية PE101 — الكرة الطائرة", "ثانوية سلوى — نظام المسارات");
     renderNav("home");
     const rallyStages = [
       {n:"01", en:"SERVE", title:"الإرسال", desc:"بدء التداول من خلف خط النهاية خلال 8 ثوانٍ من صافرة الحكم الأول.", img:"assets/art/seq/serve_over-4.jpg", unit:"u3", score:"24 — 23"},
@@ -125,7 +125,7 @@
           <div class="aw-hero-dock">
             <div class="aw-dock-info">
               <span class="aw-tag">دليل الكرة الطائرة · يعمل 100% دون إنترنت</span>
-              <h1>مخزن المعدات الرياضية</h1>
+              <h1>التربية البدنية PE101 — الكرة الطائرة</h1>
               <p>اضغط على أي محطة في المخزن أعلاه، أو مرّر للأسفل لاستعراض تشريح الهجمة والمهارات.</p>
             </div>
             <div class="aw-dock-actions">
