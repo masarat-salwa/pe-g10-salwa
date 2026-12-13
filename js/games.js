@@ -10,6 +10,23 @@ window.PEGames = (function(){
 
   function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
   function $(s,r){ return (r||document).querySelector(s); }
+  /* خيارات الجواب تبين بالسكرول: كل خيار بطاقة كبيرة، ولا يُفعَّل إلا بعد ما يمرّ عليه التمرير ويبين */
+  function scrollChoices(box, labels, onPick){
+    box.innerHTML = '<p class="pe-scroll-hint">مرّر للأسفل، وستظهر خيارات الجواب واحدًا واحدًا قبل أن تجاوب ↓</p>';
+    const btns = labels.map((t,i)=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="q-opt pe-choice"; b.disabled=true;
+      b.innerHTML = '<span class="pe-choice-n">'+["أ","ب","ج","د"][i]+'</span> '+t;
+      b.onclick=()=>onPick(i,b,btns);
+      box.appendChild(b); return b;
+    });
+    const appEl=document.querySelector("#app");
+    if("IntersectionObserver" in window){
+      const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){ en.target.disabled=false; en.target.classList.add("seen"); io.unobserve(en.target);} });},{root:appEl,threshold:.6});
+      btns.forEach(b=>io.observe(b));
+    } else btns.forEach(b=>{b.disabled=false;b.classList.add("seen");});
+    return btns;
+  }
 
   function shell(title, inner, extra=""){
     return `<div class="page-wrap"><div class="panel game-ui">
@@ -41,6 +58,41 @@ window.PEGames = (function(){
     }
     const fn = {memory, match, steps, errors, positions, quiz}[id] || memory;
     fn(root);
+  }
+
+
+  /* صورة السؤال تتحرك وتتغير بالسكرول شارحة الحالة، ثم الاختيارات */
+  function questionVisual(q){
+    const t=q.q||"";
+    const map=[["وقفة الاستعداد","ready"],["الاستقبال","receive"],["التمرير من أعلى","set"],["الإعداد","set"],
+      ["الإرسال من أسفل","serve_under"],["الإرسال من أعلى","serve_over"],["الضرب","spike"],["الهجوم","spike"],
+      ["حائط الصد","block"],["الصد","block"],["الدفاع","defense"]];
+    for(const [k,id] of map) if(t.includes(k)) return PE.visuals[id].steps.map(s=>({img:"assets/art/"+s.img,cap:s.cap}));
+    if((q.ref||"").includes("19")) return PE.visuals.history.map(s=>({img:"assets/art/"+s.img,cap:s.cap}));
+    return PE.visuals.rules.map(s=>({img:"assets/art/"+s.img,cap:s.cap}));
+  }
+  function scrollQuestion(box, q, explain){
+    const frames=questionVisual(q);
+    box.innerHTML=`
+      <div class="pe-q-scroll">
+        <figure class="pe-q-sticky"><img class="pe-q-img" src="${frames[0].img}" alt="صورة تشرح حالة السؤال">
+          <figcaption class="pe-q-cap">${frames[0].cap}</figcaption></figure>
+        <div class="pe-q-steps">
+          <section class="pe-q-step" data-i="0"><span class="pe-step-n">شاهد الحالة</span><h3>${q.q}</h3><p>مرّر للأسفل، وستتحرك الصورة وتتغير شارحة الحالة خطوة خطوة.</p><span class="pe-scroll-hint">مرّر للأسفل ↓</span></section>
+          ${frames.map((f,i)=>`<section class="pe-q-step" data-i="${i}"><span class="pe-step-n">${i+1} من ${frames.length}</span><h3>${f.cap}</h3><p>${explain||"ركّز على وضع الجسم والكرة في هذه اللحظة، فهي مفتاح الجواب."}</p>${i<frames.length-1?'<span class="pe-scroll-hint">مرّر للأسفل ↓</span>':'<span class="pe-scroll-hint">الآن اختر جوابك من الاختيارات أسفل ↓</span>'}</section>`).join("")}
+        </div>
+      </div>`;
+    const img=box.querySelector(".pe-q-img"), cap=box.querySelector(".pe-q-cap"), cards=[...box.querySelectorAll(".pe-q-step")];
+    const appEl=document.querySelector("#app");
+    if("IntersectionObserver" in window){
+      const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){
+        const i=Math.min(+en.target.dataset.i, frames.length-1);
+        img.src=frames[i].img; cap.textContent=frames[i].cap;
+        img.style.transform="scale("+(1+i*.06)+") translateY("+(-i*6)+"px)";
+        cards.forEach(c=>c.classList.toggle("active",c===en.target));
+      }});},{root:appEl,threshold:.55});
+      cards.forEach(c=>io.observe(c));
+    }
   }
 
   /* Memory */
@@ -165,21 +217,17 @@ window.PEGames = (function(){
     root.innerHTML = shell("الأخطاء الشائعة", `
       <p>ما الخطأ الشائع في مهارة <b>${s.title}</b> (ص ${s.page})؟</p>
       <img class="game-hero" src="assets/art/${hero}" alt="${s.title}">
-      <div id="erOpts"></div>
+      <div id="erVisual"></div><div id="erOpts"></div>
       <p id="erRes"></p>`);
+    scrollQuestion($("#erVisual",root), {q:"ما الخطأ الشائع في مهارة "+s.title+"؟", ref:"ص "+s.page}, "شاهد حركة "+s.title+" خطوة خطوة، ولاحظ وضع الجسم الصحيح لتكتشف الخطأ الشائع.");
     const box=$("#erOpts",root);
-    opts.forEach(o=>{
-      const b=document.createElement("button");
-      b.type="button"; b.className="q-opt"; b.textContent=o;
-      b.onclick=()=>{
-        const ok=s.errors.includes(o);
-        b.classList.add(ok?"ok":"no");
-        $("#erRes",root).innerHTML = ok
-          ? `<span class="ok-msg">صحيح. من أخطاء الكتاب: ${s.errors.join("، ")}</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`
-          : `<span class="no-msg">ليست هذه. حاول مرة أخرى أو انتقل لسؤال جديد.</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`;
-        $("#erN",root).onclick=()=>errors(root);
-      };
-      box.appendChild(b);
+    scrollChoices(box, opts, (i,b)=>{
+      const o=opts[i], ok=s.errors.includes(o);
+      b.classList.add(ok?"ok":"no");
+      $("#erRes",root).innerHTML = ok
+        ? `<span class="ok-msg">صحيح. من أخطاء الكتاب: ${s.errors.join("، ")}</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`
+        : `<span class="no-msg">ليست هذه. مرّر وجرّب خيارًا آخر، أو انتقل لسؤال جديد.</span> <button class="btn" type="button" id="erN">سؤال آخر</button>`;
+      $("#erN",root).onclick=()=>errors(root);
     });
   }
 
@@ -233,7 +281,7 @@ window.PEGames = (function(){
                 const k=+c.dataset.n;
                 c.querySelector(".nm").textContent = namesNow[inv[k]];
               });
-              $("#posRes",root).innerHTML = `<span class="ok-msg">بعد الدوران، اللاعبة المنتقلة من المركز 2 إلى المركز 1 هي التي ترسل.</span> <button class="btn" type="button" id="posRetry">إعادة</button>`;
+              $("#posRes",root).innerHTML = `<span class="ok-msg">بعد الدوران، اللاعب المنتقل من المركز 2 إلى المركز 1 هو الذي يرسل.</span> <button class="btn" type="button" id="posRetry">إعادة</button>`;
               $("#posRetry",root).onclick=()=>positions(root);
             };
           }
@@ -245,40 +293,36 @@ window.PEGames = (function(){
     });
   }
 
-  /* Quiz with retry */
+  /* Quiz: خيارات الجواب تبين بالسكرول قبل الجواب، مبعثرة، والمرجع بعد الجواب */
   function quiz(root){
-    const qs = shuffle(PE.quizzes).slice(0,8);
-    let i=0, score=0;
+    const qs = shuffle(PE.quizzes).slice(0,10);
+    let i=0, score=0; const mistakes=[];
     function show(){
       if(i>=qs.length){
         root.innerHTML = shell("اختبار سريع", `
           <p class="score-banner">درجتك: ${score} / ${qs.length}</p>
-          <p>${score>=6?"أداء ممتاز، راجع فقط ما أخطأت فيه من صفحات الكتاب.":"راجع الشروح وصفحات الكتاب المشار إليها، ثم أعد المحاولة."}</p>
+          ${mistakes.length?`<h2>راجع أخطاءك</h2><ul>${mistakes.map(m=>`<li>${m.q}<br><b>الإجابة:</b> ${m.correct} (${m.ref})</li>`).join("")}</ul>`:"<p>أداء ممتاز، بلا أخطاء.</p>"}
           <button class="btn" type="button" id="qRetry">إعادة المحاولة</button>`);
         $("#qRetry",root).onclick=()=>quiz(root);
         return;
       }
       const q=qs[i];
+      const opts=shuffle(q.opts.map((t,idx)=>({t,ok:idx===q.a})));
       root.innerHTML = shell("اختبار سريع", `
-        <p class="muted">السؤال ${i+1} من ${qs.length} · ${q.ref}</p>
-        <h2 style="font-size:22px">${q.q}</h2>
-        <div id="qOpts"></div>
-        <p id="qRes"></p>`);
-      const box=$("#qOpts",root);
-      q.opts.forEach((t,idx)=>{
-        const b=document.createElement("button");
-        b.type="button"; b.className="q-opt"; b.textContent=t;
-        b.onclick=()=>{
-          box.querySelectorAll("button").forEach(x=>x.disabled=true);
-          const ok=idx===q.a;
-          b.classList.add(ok?"ok":"no");
-          box.querySelectorAll("button")[q.a].classList.add("ok");
-          if(ok) score++;
-          $("#qRes",root).innerHTML = (ok?`<span class="ok-msg">إجابة صحيحة.</span>`:`<span class="no-msg">الإجابة من الكتاب: ${q.opts[q.a]} (${q.ref})</span>`)+
-            ` <button class="btn" type="button" id="qNext">التالي</button>`;
-          $("#qNext",root).onclick=()=>{ i++; show(); };
-        };
-        box.appendChild(b);
+        <p class="muted">السؤال ${i+1} من ${qs.length}</p>
+        <h2 style="font-size:24px">${q.q}</h2>
+        <div id="qVisual"></div><div id="qOpts"></div>
+        <p id="qRes" aria-live="polite"></p>`);
+      scrollQuestion($("#qVisual",root), q);
+      scrollChoices($("#qOpts",root), opts.map(o=>o.t), (idx,b,btns)=>{
+        btns.forEach(x=>x.disabled=true);
+        const ok=opts[idx].ok;
+        b.classList.add(ok?"ok":"no");
+        btns.forEach((x,j)=>{ if(opts[j].ok) x.classList.add("ok"); });
+        if(ok) score++; else mistakes.push({q:q.q,correct:q.opts[q.a],ref:q.ref});
+        $("#qRes",root).innerHTML = (ok?`<span class="ok-msg">إجابة صحيحة. (${q.ref})</span>`:`<span class="no-msg">الإجابة من الكتاب: ${q.opts[q.a]} (${q.ref})</span>`)
+          + ` <button class="btn" type="button" id="qNext">التالي</button>`;
+        $("#qNext",root).onclick=()=>{ i++; show(); const appEl=document.querySelector("#app"); if(appEl) appEl.scrollTop=0; };
       });
     }
     show();
