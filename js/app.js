@@ -618,3 +618,5 @@
   if(!location.hash) location.hash = "#home";
   else route();
 })();
+/* الجوال: عند التنقل بين الصفحات ارجع لأعلى الصفحة لأن التمرير صار على الصفحة نفسها */
+window.addEventListener("hashchange", function(){ if(window.innerWidth <= 860) window.scrollTo(0,0); });
