@@ -89,6 +89,27 @@
     }
   }
 
+  /* سكرول الخطوات: الصورة الثابتة تتبدل لمن توصل الخطوة لنص الشاشة.
+     root لازم null (الشاشة نفسها): على الجوال #app ما يمرّر، الصفحة هي اللي تمرّر،
+     ومراقبة #app كانت تخلي كل الخطوات "ظاهرة" دفعة وحدة فما تتبدل الصورة. */
+  function wireScrollSteps(root, frames){
+    if(!root) return;
+    const img=root.querySelector(".pe-skill-img,.pe-q-img"), cap=root.querySelector(".pe-q-cap");
+    const cards=[...root.querySelectorAll(".pe-skill-step,.pe-q-step")];
+    if(!img||!cards.length) return;
+    cards.forEach(c=>{ const src=(frames&&frames[+c.dataset.i]&&frames[+c.dataset.i].img)||c.dataset.img; if(src){const p=new Image();p.src=src;} });
+    if(!("IntersectionObserver" in window)){ cards.forEach(c=>c.classList.add("active")); return; }
+    const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){
+      const i=+en.target.dataset.i;
+      const src=(frames&&frames[Math.min(i,frames.length-1)]&&frames[Math.min(i,frames.length-1)].img)||en.target.dataset.img;
+      if(src && !img.src.endsWith(src)) img.src=src;
+      if(cap&&frames&&frames[Math.min(i,frames.length-1)]) cap.textContent=frames[Math.min(i,frames.length-1)].cap;
+      if(cap) img.style.transform="scale("+(1+Math.min(i,frames?frames.length-1:i)*.06)+") translateY("+(-Math.min(i,frames?frames.length-1:i)*6)+"px)";
+      cards.forEach(c=>c.classList.toggle("active",c===en.target));
+    }});},{root:null,rootMargin:"-42% 0px -42% 0px",threshold:0});
+    cards.forEach(c=>io.observe(c));
+  }
+
   /* ---------- HOME (Sunny Gym + Scrollytelling Editorial) ---------- */
   function renderHome(){
     setBrand("التربية البدنية PE101 — الكرة الطائرة", "ثانوية سلوى — نظام المسارات · مرحلة تأسيسية مشتركة");
@@ -107,13 +128,17 @@
           </div>
           <figure class="pe-hero-fig"><img src="assets/design/serve-1.webp" alt="لاعبة مرسومة ببنطرون طويل في وقفة الاستعداد للإرسال"></figure>
         </section>
-        <section class="pe-scroll" aria-label="حركة الإرسال بالتمرير">
+        <section class="pe-scroll" id="peHomeScroll" aria-label="حركة الإرسال بالتمرير">
+          <div class="pe-skill-scroll">
+            <figure class="pe-skill-sticky"><img class="pe-skill-img" src="assets/design/serve-1.webp" alt="حركة الإرسال خطوة خطوة"></figure>
+            <div class="pe-skill-steps">
           ${[["assets/design/serve-1.webp","قف مستعدًا","اثنِ ركبتيك، ووزّع ثقلك على مقدمة قدميك، وتابع الكرة بنظرك."],
              ["assets/design/serve-2.webp","ارمِ الكرة واسحب ذراعك","ارمِ الكرة لأعلى، واسحب ذراعك الضاربة للخلف مع تقوّس جذعك."],
              ["assets/design/serve-3.webp","اضرب في أعلى نقطة","امدّ جسمك وذراعك بالكامل، واضرب الكرة براحة يدك فوق الشبكة."]]
-             .map((s,i)=>`<article class="pe-scroll-step"><figure><img src="${s[0]}" alt="${s[1]}" loading="lazy"></figure>
-               <div><span class="pe-step-n">${i+1} من 3</span><h2>${s[1]}</h2><p>${s[2]}</p>
-               ${i<2?'<span class="pe-scroll-hint">مرّر للأسفل ↓</span>':'<a class="btn" href="#sim">جرّبها في المباراة</a>'}</div></article>`).join("")}
+             .map((s,i)=>`<section class="pe-skill-step" data-i="${i}" data-img="${s[0]}"><span class="pe-step-n">${i+1} من 3</span><h3>${s[1]}</h3><p>${s[2]}</p>
+               ${i<2?'<span class="pe-scroll-hint">مرّر للأسفل ↓</span>':'<a class="btn" href="#sim">جرّبها في المباراة</a>'}</section>`).join("")}
+            </div>
+          </div>
         </section>
         <section class="pe-units">
           <h2>وحدات الكرة الطائرة الخمس</h2>
@@ -127,6 +152,7 @@
           </div>
         </section>
       </div>`;
+    setTimeout(()=>wireScrollSteps(document.getElementById("peHomeScroll")),0);
   }
 
   /* ---------- UNIT LESSON ---------- */
@@ -180,16 +206,7 @@
     const design = s.id==="serve_over" ? ["assets/design/serve-1.webp","assets/design/serve-2.webp","assets/design/serve-3.webp"] : null;
     const steps = (v.steps||[]).map((st,i)=>({img: design?design[Math.min(i,2)]:("assets/art/"+st.img), cap:st.cap}));
     const uid = "sk"+s.id;
-    setTimeout(()=>{
-      const root=document.getElementById(uid); if(!root) return;
-      const img=root.querySelector(".pe-skill-img"), cards=[...root.querySelectorAll(".pe-skill-step")];
-      if(!("IntersectionObserver" in window) || !img) return;
-      const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){
-        const i=+en.target.dataset.i; if(steps[i]) img.src=steps[i].img;
-        cards.forEach(c=>c.classList.toggle("active",c===en.target));
-      }});},{root:app,threshold:.55});
-      cards.forEach(c=>io.observe(c));
-    },0);
+    setTimeout(()=>wireScrollSteps(document.getElementById(uid),steps),0);
     return `
       <article class="skill-lesson" id="${uid}">
         <h2>${s.n}. ${s.title} <span class="muted">ص ${s.page}</span></h2>

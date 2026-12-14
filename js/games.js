@@ -22,7 +22,7 @@ window.PEGames = (function(){
     });
     const appEl=document.querySelector("#app");
     if("IntersectionObserver" in window){
-      const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){ en.target.disabled=false; en.target.classList.add("seen"); io.unobserve(en.target);} });},{root:appEl,threshold:.6});
+      const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){ en.target.disabled=false; en.target.classList.add("seen"); io.unobserve(en.target);} });},{root:null,threshold:.6});
       btns.forEach(b=>io.observe(b));
     } else btns.forEach(b=>{b.disabled=false;b.classList.add("seen");});
     return btns;
@@ -83,16 +83,18 @@ window.PEGames = (function(){
         </div>
       </div>`;
     const img=box.querySelector(".pe-q-img"), cap=box.querySelector(".pe-q-cap"), cards=[...box.querySelectorAll(".pe-q-step")];
-    const appEl=document.querySelector("#app");
+    frames.forEach(f=>{const p=new Image();p.src=f.img;});
     if("IntersectionObserver" in window){
+      /* root null: على الجوال الصفحة تمرّر مو #app، ومراقبة #app تمنع تبدل الصورة */
       const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){
         const i=Math.min(+en.target.dataset.i, frames.length-1);
-        img.src=frames[i].img; cap.textContent=frames[i].cap;
+        if(!img.src.endsWith(frames[i].img)) img.src=frames[i].img;
+        cap.textContent=frames[i].cap;
         img.style.transform="scale("+(1+i*.06)+") translateY("+(-i*6)+"px)";
         cards.forEach(c=>c.classList.toggle("active",c===en.target));
-      }});},{root:appEl,threshold:.55});
+      }});},{root:null,rootMargin:"-42% 0px -42% 0px",threshold:0});
       cards.forEach(c=>io.observe(c));
-    }
+    } else cards.forEach(c=>c.classList.add("active"));
   }
 
   /* Memory */

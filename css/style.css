@@ -569,10 +569,15 @@ body{background:#eef7fd}
 .pe-act.active{background:#1256a8;color:#fff;border-color:#1256a8;box-shadow:0 8px 22px rgba(18,86,168,.35);animation:pePulse 1s ease-in-out infinite}
 @keyframes pePulse{50%{transform:scale(1.05)}}
 @media(max-width:760px){
- .pe-hero,.pe-scroll-step,.pe-skill-scroll,.pe-q-scroll{grid-template-columns:1fr}
- .pe-hero{min-height:auto}.pe-scroll-step{min-height:auto}
- .pe-skill-sticky,.pe-q-sticky{top:6px}.pe-skill-sticky img,.pe-q-sticky img{height:44vh}
- .pe-skill-step,.pe-q-step{min-height:62vh}
+ .pe-hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 8px}
+ .pe-hero-fig{display:none}
+ /* السكرول على الجوال: الصورة تثبت أعلى الشاشة والخطوات تمر تحتها.
+    لازم الحاوية block مو grid، لأن sticky داخل صف grid ينحصر بارتفاع صفه ويغادر الشاشة. */
+ .pe-skill-scroll,.pe-q-scroll{display:block;position:relative}
+ .pe-skill-sticky,.pe-q-sticky{position:-webkit-sticky;position:sticky;top:8px;z-index:5;box-shadow:0 14px 34px rgba(18,86,168,.20)}
+ .pe-skill-sticky img,.pe-q-sticky img{height:42vh;height:42dvh}
+ .pe-skill-step,.pe-q-step{min-height:68vh;min-height:68dvh;justify-content:flex-end;padding:16px 4px 5vh;margin:0;opacity:.45}
+ .pe-skill-step h3,.pe-q-step h3,.pe-skill-step p,.pe-q-step p{background:rgba(255,255,255,.95);border:2px solid #d7ecfa;border-radius:18px;padding:12px 16px;margin:8px 0}
  .pe-actions{grid-template-columns:repeat(3,1fr)}
  .pe-choice{min-height:30vh}
 }
