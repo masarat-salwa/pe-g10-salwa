@@ -210,11 +210,11 @@ function point(team,why){S.score[team]++;scoreUI();
  const target=S.set===5?15:25,lead=Math.abs(S.score.salwa-S.score.haw);
  if((S.score.salwa>=target||S.score.haw>=target)&&lead>=2){
   const winner=S.score.salwa>S.score.haw?"salwa":"haw";S.sets[winner]++;scoreUI();
-  if(S.sets[winner]>=2){S.over=true;S.locked=false;phaseUI();say((winner==="salwa"?"فاز فريق سلوى بالمباراة! ":"فاز فريق حولي بالمباراة. ")+why+" اضغط «مباراة جديدة» للعب مرة أخرى.");return;}
+  if(S.sets[winner]>=3){S.over=true;S.locked=false;phaseUI();say((winner==="salwa"?"فاز فريق سلوى بالمباراة! ":"فاز فريق حولي بالمباراة. ")+why+" اضغط «مباراة جديدة» للعب مرة أخرى.");return;}
   say("انتهى الشوط "+S.set+" لفريق "+(winner==="salwa"?"سلوى":"حولي")+". "+why);
   S.set++;S.score={salwa:0,haw:0};scoreUI();
  }else say((team==="salwa"?"نقطة لسلوى! ":"نقطة لحولي. ")+why);
- S.phase=mode==="block"?4:0;S.locked=false;S.t0=performance.now();phaseUI();}
+ S.phase=mode==="block"?4:(team==="salwa"?0:1);S.locked=false;S.t0=performance.now();phaseUI();if(mode!=="block"&&!S.over)setTimeout(function(){say(team==="salwa"?"فريق سلوى يحتفظ بالإرسال أو يكسبه؛ عند كسب الإرسال يدور الفريق مركزاً باتجاه عقارب الساعة ويرسل اللاعب المنتقل إلى المركز 1.":"فريق حولي يرسل الآن. استعد للاستقبال من أسفل بالساعدين.")},1600);}
 function act(i){if(S.locked||S.over||i!==S.phase)return;S.locked=true;phaseUI();
  const q=quality(),phase=PHASES[i].id;
  const targets={serve:[.5,.30],receive:[.52,.62],set:[.68,.56],attack:[.72,.30],block:[.5,.36]};

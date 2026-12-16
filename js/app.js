@@ -46,7 +46,8 @@
     {hash:"#book", label:"الكتاب التفاعلي"},
     {hash:"#sim", label:"محاكاة المباراة"},
     {hash:"#games", label:"الألعاب"},
-    {hash:"#worksheets", label:"أوراق العمل"}
+    {hash:"#worksheets", label:"أوراق العمل"},
+    {hash:"plan.html", label:"خطة المنهج"}
   ];
 
   function parseHash(){
@@ -179,7 +180,7 @@
     app.innerHTML = `
       <div class="page-wrap">
         <div class="panel">
-          <div class="kicker">الوحدة ${u.num} · الدليل التعليمي للكرة الطائرة</div>
+          <div class="kicker">المحطة ${u.num} · تقسيم الموقع لموضوعات كتاب الكرة الطائرة</div>
           <h1>${u.title}</h1>
           <p class="muted">من كتاب التربية البدنية PE 101 — الصفحات ${u.pages.join("، ")}</p>
           ${body}
@@ -224,7 +225,7 @@
           <h3>أهمية المهارة</h3><ul>${s.importance.map(x=>`<li>${x}</li>`).join("")}</ul>
           <h3>الخطوات الفنية</h3><ol>${s.steps.map(x=>`<li>${x}</li>`).join("")}</ol>
           <p><b>التسلسل:</b> ${s.sequence}</p>
-          <div class="tip"><b>تذكّر:</b> ${s.tip}</div>
+          <div class="tip"><b>توجيه للمعلم (من الكتاب):</b> ${s.tip}</div>
         </details>
       </article>`;
   }
@@ -291,9 +292,9 @@
     app.innerHTML = `
       <div class="page-wrap plain">
         <div class="panel">
-          <div class="kicker">خريطة الوحدات</div>
+          <div class="kicker">خريطة المحطات (تقسيم الموقع، والكتاب غير مقسم إلى وحدات)</div>
           <h1>تجوّل في الملعب التعليمي</h1>
-          <p>اضغط على المحطة لفتح درس الوحدة وصفحات الكتاب.</p>
+          <p>اضغط على المحطة لفتح درس المحطة وصفحات الكتاب.</p>
           <div class="map-view">
             <img class="bg" src="assets/art/maps.jpg" alt="خريطة الملعب التعليمي">
             ${pins.map((p,i) => {
@@ -441,7 +442,7 @@
       </div>` + data.map((it,i)=>`<p><b>${i+1}.</b> ${it.q} <span style="border-bottom:1px dotted #333;min-width:160px;display:inline-block"></span></p>`).join("");
     }
     return `<section class="ws-copy" data-copy="${suffix}">${head}${body}
-      <p class="muted" style="font-size:13px;margin-top:8px">تصميم وإعداد: أ. بروج شعيب — ثانوية سلوى - نظام المسارات</p>
+      <p class="muted" style="font-size:13px;margin-top:8px">إعداد: أ. بروج م. شعيب — ثانوية سلوى - نظام المسارات</p>
     </section>`;
   }
 
