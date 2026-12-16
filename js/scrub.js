@@ -170,5 +170,44 @@
     }
     players.forEach(p => p.update());
   }
-  window.PEScrub = { html, mountAll, has: id => !!DATA[id], _players: () => players };
+  function mountHero(root){
+    const fig = (root||document).querySelector(".pe-hero-anim"); if(!fig || fig.offsetParent === null) return;
+    const id = fig.dataset.hero, d = DATA[id]; if(!d) return;
+    const N = d.n, cv = fig.querySelector("canvas"), ctx = cv.getContext("2d");
+    const imgs = new Array(N); let loaded = false, raf = 0, visible = true;
+    const src = i => "assets/scrub/"+id+"/f"+String(i).padStart(2,"0")+".webp";
+    function loadAll(){
+      if(loaded) return; loaded = true;
+      let i = 0;
+      (function next(){ if(i >= N) return; const k = i++; const im = new Image(); im.decoding = "async";
+        im.onload = next; im.onerror = next; im.src = src(k); imgs[k] = im; })();
+    }
+    function frameAt(i){ const im = imgs[i]; return im && im.complete && im.naturalWidth ? im : null; }
+    const t0 = performance.now(), per = 70, hold = 900;
+    const cycle = (N-1)*per*2 + hold*2;
+    function draw(t){
+      raf = 0;
+      if(!fig.isConnected) return;
+      let x = (t - t0) % cycle, f;
+      if(x < hold) f = 0;
+      else if(x < hold + (N-1)*per) f = (x - hold)/per;
+      else if(x < hold*2 + (N-1)*per) f = N-1;
+      else f = (N-1) - (x - hold*2 - (N-1)*per)/per;
+      const i = Math.floor(f), a = f - i, A = frameAt(i), B = frameAt(Math.min(i+1, N-1));
+      if(A){
+        ctx.globalAlpha = 1; ctx.drawImage(A, 0, 0, 720, 720);
+        if(B && B !== A && a > 0.02){ ctx.globalAlpha = a; ctx.drawImage(B, 0, 0, 720, 720); ctx.globalAlpha = 1; }
+        cv.classList.add("on");
+      }
+      if(visible && !reduce) raf = requestAnimationFrame(draw);
+      else if(visible && reduce && !A) raf = requestAnimationFrame(draw);
+    }
+    function go(){ loadAll(); if(!raf && visible) raf = requestAnimationFrame(draw); }
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(es => es.forEach(en => { visible = en.isIntersecting; if(visible) go(); }), {rootMargin:"100px"}).observe(fig);
+    }
+    go();
+  }
+
+  window.PEScrub = { html, mountAll, mountHero, has: id => !!DATA[id], _players: () => players };
 })();

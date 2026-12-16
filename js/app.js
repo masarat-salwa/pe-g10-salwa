@@ -127,19 +127,12 @@
               <a class="btn orange" href="#sim">العب المباراة</a>
             </div>
           </div>
-          <figure class="pe-hero-fig"><img src="assets/design/serve-1.webp" alt="لاعبة مرسومة ببنطرون طويل في وقفة الاستعداد للإرسال"></figure>
+          <figure class="pe-hero-fig pe-hero-anim" data-hero="serve_over"><img src="assets/scrub/serve_over/f00.webp" alt="لاعبة بالزي الرياضي الأزرق تؤدي الإرسال من أعلى في صالة الألعاب" width="720" height="720" decoding="async"><canvas width="720" height="720" aria-hidden="true"></canvas></figure>
         </section>
-        <section class="pe-scroll" id="peHomeScroll" aria-label="حركة الإرسال بالتمرير">
-          <div class="pe-skill-scroll">
-            <figure class="pe-skill-sticky"><img class="pe-skill-img" src="assets/design/serve-1.webp" alt="حركة الإرسال خطوة خطوة"></figure>
-            <div class="pe-skill-steps">
-          ${[["assets/design/serve-1.webp","قف مستعدًا","اثنِ ركبتيك، ووزّع ثقلك على مقدمة قدميك، وتابع الكرة بنظرك."],
-             ["assets/design/serve-2.webp","ارمِ الكرة واسحب ذراعك","ارمِ الكرة لأعلى، واسحب ذراعك الضاربة للخلف مع تقوّس جذعك."],
-             ["assets/design/serve-3.webp","اضرب في أعلى نقطة","امدّ جسمك وذراعك بالكامل، واضرب الكرة براحة يدك فوق الشبكة."]]
-             .map((s,i)=>`<section class="pe-skill-step" data-i="${i}" data-img="${s[0]}"><span class="pe-step-n">${i+1} من 3</span><h3>${s[1]}</h3><p>${s[2]}</p>
-               ${i<2?'<span class="pe-scroll-hint">مرّر للأسفل ↓</span>':'<a class="btn" href="#sim">جرّبها في المباراة</a>'}</section>`).join("")}
-            </div>
-          </div>
+        <section class="pe-scroll pe-home-scrub" id="peHomeScroll" aria-label="حركة الإرسال من أعلى بالتمرير">
+          <h2 class="pe-home-scrub-title">الإرسال من أعلى <span class="muted">ص 24</span></h2>
+          <p class="pe-home-scrub-sub">مرّر للأسفل وشاهد حركة الجسم مرحلةً بعد مرحلة.</p>
+          ${PEScrub.html("serve_over", "الإرسال من أعلى")}
         </section>
         <section class="pe-units">
           <h2>وحدات الكرة الطائرة الخمس</h2>
@@ -153,7 +146,7 @@
           </div>
         </section>
       </div>`;
-    setTimeout(()=>wireScrollSteps(document.getElementById("peHomeScroll")),0);
+    if(window.PEScrub){ PEScrub.mountAll(app); PEScrub.mountHero(app); }
   }
 
   /* ---------- UNIT LESSON ---------- */
@@ -205,8 +198,7 @@
 
   function renderSkill(s){
     const v = (PE.visuals && PE.visuals[s.id]) || {steps:[]};
-    const design = s.id==="serve_over" ? ["assets/design/serve-1.webp","assets/design/serve-2.webp","assets/design/serve-3.webp"] : null;
-    const steps = (v.steps||[]).map((st,i)=>({img: design?design[Math.min(i,2)]:("assets/art/"+st.img), cap:st.cap}));
+    const steps = (v.steps||[]).map((st,i)=>({img: "assets/art/"+st.img, cap:st.cap}));
     const uid = "sk"+s.id;
     const scrub = !!(window.PEScrub && PEScrub.has(s.id));
     if(!scrub) setTimeout(()=>wireScrollSteps(document.getElementById(uid),steps),0);
