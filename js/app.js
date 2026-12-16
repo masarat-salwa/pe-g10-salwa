@@ -191,6 +191,7 @@
           </div>
         </div>
       </div>`;
+    if(window.PEScrub) PEScrub.mountAll(app);
   }
 
   function visualStrip(items){
@@ -207,17 +208,18 @@
     const design = s.id==="serve_over" ? ["assets/design/serve-1.webp","assets/design/serve-2.webp","assets/design/serve-3.webp"] : null;
     const steps = (v.steps||[]).map((st,i)=>({img: design?design[Math.min(i,2)]:("assets/art/"+st.img), cap:st.cap}));
     const uid = "sk"+s.id;
-    setTimeout(()=>wireScrollSteps(document.getElementById(uid),steps),0);
+    const scrub = !!(window.PEScrub && PEScrub.has(s.id));
+    if(!scrub) setTimeout(()=>wireScrollSteps(document.getElementById(uid),steps),0);
     return `
       <article class="skill-lesson" id="${uid}">
         <h2>${s.n}. ${s.title} <span class="muted">ص ${s.page}</span></h2>
         <p class="pe-skill-intro">${s.concept}</p>
-        <div class="pe-skill-scroll">
+        ${scrub ? PEScrub.html(s.id, s.title) : `<div class="pe-skill-scroll">
           <figure class="pe-skill-sticky"><img class="pe-skill-img" src="${steps[0]?steps[0].img:""}" alt="حركة ${s.title} خطوة خطوة"></figure>
           <div class="pe-skill-steps">
             ${steps.map((st,i)=>`<section class="pe-skill-step" data-i="${i}"><span class="pe-step-n">${i+1} من ${steps.length}</span><h3>${st.cap}</h3><p>${s.steps[i]||""}</p>${i<steps.length-1?'<span class="pe-scroll-hint">مرّر للأسفل ↓</span>':""}</section>`).join("")}
           </div>
-        </div>
+        </div>`}
         <h3>أخطاء شائعة، تجنّبها</h3>
         <div class="err-list">${s.errors.map(x=>`<span class="err-chip">× ${x}</span>`).join("")}</div>
         <details class="book-text">
