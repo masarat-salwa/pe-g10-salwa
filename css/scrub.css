@@ -39,3 +39,13 @@
 .pe-home-scrub-title{font-size:clamp(30px,5vw,52px);color:#1256a8;margin:.2em 0 0;line-height:1.35;text-align:center}
 .pe-home-scrub-title .muted{font-size:.55em}
 .pe-home-scrub-sub{margin:0 0 4px;text-align:center;color:#33506e}
+/* تكبير الحركة على الشاشات الكبيرة (اللابتوب والسبورة): تخرج منطقة الحركة عن عرض اللوحة لتملأ معظم ارتفاع الشاشة */
+@media(min-width:761px){
+ .pe-scrub{width:calc(100vw - 56px);max-width:2400px;margin-inline:calc(50% - min(50vw - 28px, 1200px))}
+ .pe-scrub-stage{grid-template-columns:auto minmax(300px,480px);justify-content:center;gap:clamp(20px,2.5vw,48px);padding:max(14px,2dvh) 0}
+ .pe-scrub-pic{width:min(80dvh, calc(100vw - 56px - clamp(20px,2.5vw,48px) - 360px));max-width:none}
+}
+@media(min-width:761px) and (max-width:1099px){
+ .pe-scrub-stage{grid-template-columns:auto minmax(250px,340px)}
+ .pe-scrub-pic{width:min(76dvh, calc(100vw - 56px - 24px - 270px))}
+}

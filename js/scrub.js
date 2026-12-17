@@ -29,8 +29,8 @@
     return '<div class="pe-scrub" data-scrub="'+id+'" aria-label="حركة '+esc(title)+' مع التمرير">' +
       '<div class="pe-scrub-stage">' +
         '<figure class="pe-scrub-pic">' +
-          '<img class="pe-scrub-poster" src="assets/scrub/'+id+'/f00.webp" alt="حركة '+esc(title)+' خطوة خطوة" width="720" height="720" decoding="async">' +
-          '<canvas width="720" height="720" role="img" aria-label="لاعبة تؤدي '+esc(title)+'"></canvas>' +
+          '<img class="pe-scrub-poster" src="assets/scrub/'+id+'/f00.webp" alt="حركة '+esc(title)+' خطوة خطوة" width="1440" height="1440" decoding="async">' +
+          '<canvas width="1440" height="1440" role="img" aria-label="لاعبة تؤدي '+esc(title)+'"></canvas>' +
           '<span class="pe-scrub-badge">'+esc(d.phases[0].name)+'</span>' +
         '</figure>' +
         '<div class="pe-scrub-panel">' +
@@ -94,7 +94,7 @@
     this.load(i); this.load(i+1); if(i>0) this.load(i-1); this.load(i+2);
     let A = this.imgs[i]; if(!(A && A.complete && A.naturalWidth)) A = this.nearest(i);
     if(!A) return;
-    const ctx = this.ctx, S = 720;
+    const ctx = this.ctx, S = this.cv.width;
     ctx.globalAlpha = 1; ctx.drawImage(A, 0, 0, S, S);
     const B = this.imgs[Math.min(i+1, this.N-1)];
     if(B && B !== A && a > 0.02 && B.complete && B.naturalWidth){ ctx.globalAlpha = a; ctx.drawImage(B, 0, 0, S, S); ctx.globalAlpha = 1; }
