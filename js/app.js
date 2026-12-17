@@ -115,38 +115,84 @@
   function renderHome(){
     setBrand("التربية البدنية PE101 — الكرة الطائرة", "ثانوية سلوى — نظام المسارات · مرحلة تأسيسية مشتركة");
     renderNav("home");
+    const H = PE.history;
+    const tl = [
+      {y:"1895م", t:H.paras[1] + " " + H.paras[2]},
+      {y:"1896م", t:"أطلق مورغان على اللعبة في بدايتها اسم «مينتونيت - Mintonette»، واستفاد في تصميمها من بعض خصائص عدد من الألعاب الرياضية، وبخاصة التنس وكرة السلة وكرة اليد. وفي عام 1896م قدّم اللعبة أمام مجموعة من مديري التربية البدنية في كلية جمعية الشبان المسيحية بمدينة سبرينغفيلد، واقترح البروفيسور ألفرد هالستيد تغيير اسمها إلى <span dir=\"ltr\">Volley Ball</span>؛ نظرًا لطبيعة اللعب القائمة على إبقاء الكرة متطايرة وتبادلها فوق الشبكة، ليُعتمد الاسم الجديد."},
+      {y:"<span dir=\"ltr\">1900 – 1922</span>م", t:H.paras[4]},
+      {y:"<span dir=\"ltr\">1947 – 1964</span>م", t:H.paras[5]},
+      {y:"اليوم", t:H.paras[6]}
+    ];
+    const facts = [H.facts[0], H.facts[3], H.facts[5], H.facts[10] || H.facts[H.facts.length-1]];
     app.innerHTML = `
-      <div class="pe-home">
-        <section class="pe-hero">
-          <div class="pe-hero-txt">
-            <span class="kicker">التربية البدنية PE101 · مرحلة تأسيسية مشتركة</span>
-            <h1>الكرة الطائرة</h1>
-            <p>مرّر للأسفل، وشاهد جسم اللاعبة يتحرك خطوة خطوة، ثم العب المباراة.</p>
-            <div class="actions">
-              <a class="btn" href="#unit/u3">ابدأ درس الإرسال</a>
-              <a class="btn orange" href="#sim">العب المباراة</a>
+      <div class="ph2">
+        <section class="ph2-track" id="ph2Track" aria-label="ملعب الكرة الطائرة">
+          <div class="ph2-stage">
+            <div class="ph2-ext" aria-hidden="true"></div>
+            <img class="ph2-bg" src="assets/home2/court-bg.webp" alt="صالة رياضية مدرسية فيها ملعب كرة طائرة وشبكة" width="1280" height="720" decoding="async">
+            <div class="ph2-copy">
+              <span class="kicker">التربية البدنية PE101 · مرحلة تأسيسية مشتركة</span>
+              <h1>الكرة الطائرة</h1>
+              <p>مرّر للأسفل، وتابع الكرة وهي تحلّق فوق الشبكة عبر الملعب، ثم تعرّف على اللعبة وتاريخها.</p>
+              <div class="actions">
+                <a class="btn" href="#unit/u1">ابدأ من تاريخ اللعبة</a>
+                <a class="btn orange" href="#sim">العب المباراة</a>
+              </div>
             </div>
-          </div>
-          <figure class="pe-hero-fig pe-hero-anim" data-hero="serve_over"><img src="assets/scrub/serve_over/f00.webp" alt="لاعبة بالزي الرياضي الأزرق تؤدي الإرسال من أعلى في صالة الألعاب" width="720" height="720" decoding="async"><canvas width="720" height="720" aria-hidden="true"></canvas></figure>
-        </section>
-        <section class="pe-scroll pe-home-scrub" id="peHomeScroll" aria-label="حركة الإرسال من أعلى بالتمرير">
-          <h2 class="pe-home-scrub-title">الإرسال من أعلى <span class="muted">ص 24</span></h2>
-          <p class="pe-home-scrub-sub">مرّر للأسفل وشاهد حركة الجسم مرحلةً بعد مرحلة.</p>
-          ${PEScrub.html("serve_over", "الإرسال من أعلى")}
-        </section>
-        <section class="pe-units">
-          <h2>وحدات الكرة الطائرة الخمس</h2>
-          <div class="pe-unit-list">
-            ${PE.units.map(u=>`<a href="#unit/${u.id}"><span class="num">${u.num}</span><b>${u.title}</b><small>صفحات الكتاب: ${u.pages.join("، ")}</small></a>`).join("")}
-          </div>
-          <div class="actions">
-            <a class="btn ghost" href="#book/19">الكتاب التفاعلي</a>
-            <a class="btn ghost" href="#games">الألعاب والاختبارات</a>
-            <a class="btn ghost" href="#worksheets">أوراق العمل</a>
+            <div class="ph2-shadow" aria-hidden="true"></div>
+            <div class="ph2-ball" aria-hidden="true"><img src="assets/home2/ball.png" alt="" width="164" height="171" decoding="async"></div>
+            <img class="ph2-net" src="assets/home2/court-net.webp" alt="" aria-hidden="true" width="1280" height="720" decoding="async">
+            <div class="ph2-chap"><small>التالي</small>المقدمة وتاريخ نشأة الكرة الطائرة ↓</div>
+            <div class="ph2-hint">مرّر للأسفل<i></i></div>
           </div>
         </section>
+        <div class="ph2-body">
+          <section class="ph2-sec ph2-intro" id="ph2Intro">
+            <span class="ph2-kicker">مقدمة</span>
+            <h2>مرحبًا بك في عالم الكرة الطائرة</h2>
+            <div class="ph2-intro-grid">
+              <div>
+                <p class="ph2-lead">${H.paras[0]}</p>
+                <p class="ph2-lead">في هذا الموقع التفاعلي تتعرّف على نشأة اللعبة ومهاراتها الأساسية وقانونها، وتشاهد المهارات وهي تتحرك خطوة خطوة، ثم تجرّب محاكاة المباراة والألعاب وأوراق العمل.</p>
+                <div class="actions"><a class="btn ghost" href="#book/19">افتح الكتاب التفاعلي</a></div>
+              </div>
+              <div class="ph2-card">
+                <h3>ماذا ستتعلم؟</h3>
+                <ul class="ph2-learn">
+                  ${PE.units.map(u=>`<li><span class="n">${u.num}</span><img class="ph2-uico" src="assets/art/icons/${({'u1':'book','u2':'skill-pass','u3':'skill-spike','u4':'skill-block','u5':'whistle'})[u.id] || 'ball'}.png" alt="" width="44" height="44" loading="lazy" decoding="async"><a href="#unit/${u.id}">${u.title}</a></li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </section>
+          <section class="ph2-sec ph2-history" id="ph2History">
+            <span class="ph2-kicker">تاريخ الكرة الطائرة · ص ${H.page}</span>
+            <h2>${H.title}</h2>
+            <ol class="ph2-tl">
+              ${tl.map(x=>`<li><span class="yr">${x.y}</span><div class="tx">${x.t}</div></li>`).join("")}
+            </ol>
+            <div class="ph2-facts">
+              ${facts.map(f=>`<div class="ph2-fact"><b>${f.a}</b><span>${f.q}</span></div>`).join("")}
+            </div>
+            <p class="ph2-src">المصدر: كتاب التربية البدنية PE101، الفصل الأول، ص ${H.page}.</p>
+            <div class="actions"><a class="btn" href="#unit/u1">ادخل وحدة تاريخ نشأة اللعبة</a></div>
+          </section>
+          <section class="pe-units">
+            <h2>وحدات الكرة الطائرة الخمس</h2>
+            <div class="pe-unit-list">
+              ${PE.units.map(u=>`<a href="#unit/${u.id}"><span class="num">${u.num}</span><b>${u.title}</b><small>صفحات الكتاب: ${u.pages.join("، ")}</small></a>`).join("")}
+            </div>
+            <div class="actions">
+              <a class="btn ghost" href="#book/19">الكتاب التفاعلي</a>
+              <a class="btn ghost" href="#games">الألعاب والاختبارات</a>
+              <a class="btn ghost" href="#worksheets">أوراق العمل</a>
+            </div>
+          </section>
+        </div>
       </div>`;
-    if(window.PEScrub){ PEScrub.mountAll(app); PEScrub.mountHero(app); }
+    const ft = document.querySelector(".site-footer");
+    if(ft){ app.appendChild(ft); }
+    document.body.classList.add("ph2-home");
+    if(window.PEHome2) PEHome2.mount(app);
   }
 
   /* ---------- UNIT LESSON ---------- */
@@ -455,6 +501,9 @@
 
   /* ---------- ROUTER ---------- */
   function route(){
+    const _ft = document.querySelector(".site-footer");
+    if(_ft && _ft.parentElement !== document.body){ document.body.appendChild(_ft); }
+    document.body.classList.remove("ph2-home");
     const {page, rest} = parseHash();
     if(page==="home" || page===""){ renderHome(); return; }
     if(page==="unit"){ renderUnit(rest[0]); return; }
