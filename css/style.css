@@ -587,3 +587,12 @@ body{background:#eef7fd}
 .site-footer{padding:6px 16px 6px 190px;font-size:14px}
 .site-footer .salwa-disclaimer{margin:2px auto 0!important;padding:0!important;font-size:11.5px!important;line-height:1.5!important;font-weight:500}
 @media (max-width:700px){.site-footer{padding:6px 10px 56px}}
+
+/* قوة الضغط المطوّل + صورة الوضعية المعتمدة */
+.pe-power-track{position:relative;height:18px;background:#fff;border:2px solid #bfe3f7;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.pe-power-zone{position:absolute;top:0;bottom:0;inset-inline-start:45%;width:40%;background:rgba(46,184,113,.35)}
+.pe-power-fill{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;background:linear-gradient(90deg,#2eb871,#f0a832,#e5484d);border-radius:999px}
+.pe-act{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pe-posture{margin:14px 0;border-radius:22px;overflow:hidden;border:3px solid #bfe3f7;background:#cdeafb}
+.pe-posture img{display:block;width:100%;height:auto}
+.pe-posture figcaption{padding:10px 14px;font-weight:800;color:#16315c;background:#eef7fd;text-align:center}

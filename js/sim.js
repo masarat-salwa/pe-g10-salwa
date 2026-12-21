@@ -3,11 +3,11 @@
    ملعب سماوي فاتح، بنات مرسومات ببنطرون طويل، نصوص مذكرة. */
 window.PESim=(function(){
 const PHASES=[
-{id:"serve",label:"الإرسال",hint:"شاهد حركة الإرسال: رمي الكرة ثم ضربها من الأعلى. اضغط «الإرسال» عندما يكون المؤشر في المنطقة الذهبية."},
-{id:"receive",label:"الاستقبال",hint:"شاهد وقفة الاستقبال: ركبتان مثنيتان وذراعان ممدودتان معاً كمنصة. اضغط «الاستقبال» في اللحظة المناسبة."},
-{id:"set",label:"الإعداد",hint:"شاهد حركة الإعداد: اليدان فوق الجبهة ثم الدفع لأعلى. اضغط «الإعداد» في المنطقة الذهبية."},
-{id:"attack",label:"الهجوم",hint:"شاهد حركة الهجوم: قفز وسحب الذراع ثم الضرب من أعلى نقطة. اضغط «الهجوم» في أعلى نقطة."},
-{id:"block",label:"الصد",hint:"شاهد حركة الصد: قفز عند الشبكة وذراعان ممدودتان لأعلى. اضغط «الصد» بتوقيت دقيق."}];
+{id:"serve",label:"الإرسال",hint:"شاهد حركة الإرسال: رمي الكرة ثم ضربها من الأعلى. اضغط مطولاً لشحن القوة واترك عندما يكون مؤشر التوقيت في المنطقة الذهبية والقوة قوية دون إفراط."},
+{id:"receive",label:"الاستقبال",hint:"شاهد وقفة الاستقبال: ركبتان مثنيتان وذراعان ممدودتان معاً كمنصة. اضغط مطولاً بقوة متوسطة واترك في اللحظة المناسبة؛ القوة الزائدة تطيّر الكرة."},
+{id:"set",label:"الإعداد",hint:"شاهد حركة الإعداد: اليدان فوق الجبهة ثم الدفع لأعلى. اضغط مطولاً بقوة متوسطة واترك في المنطقة الذهبية."},
+{id:"attack",label:"الهجوم",hint:"شاهد حركة الهجوم: قفز وسحب الذراع ثم الضرب من أعلى نقطة. اضغط مطولاً لشحن قوة الهجوم واترك في أعلى نقطة؛ الإفراط يخرج الكرة."},
+{id:"block",label:"الصد",hint:"شاهد حركة الصد: قفز عند الشبكة وذراعان ممدودتان لأعلى. اضغط مطولاً واترك بتوقيت دقيق وقوة مضبوطة؛ الصد قد ينجح أو يفشل."}];
 /* موضع اللاعبة المنفذة لكل مهارة على الملعب */
 const ACTOR={serve:[.5,.86],receive:[.5,.74],set:[.52,.66],attack:[.68,.60],block:[.5,.585]};
 const OPP={serve:[.5,.30],receive:[.5,.34],set:[.5,.40],attack:[.68,.44],block:[.5,.44]};
@@ -78,7 +78,7 @@ function joints(pose,p){
 }
 function mount(root,mode){
 mode=mode||"full";
-const S={mode,score:{salwa:0,haw:0},sets:{salwa:0,haw:0},set:1,phase:mode==="block"?4:0,locked:false,over:false,meter:0,dir:1,raf:null,ball:{x:.5,y:.8},anim:null,rot:0,t0:performance.now()};
+const S={mode,score:{salwa:0,haw:0},sets:{salwa:0,haw:0},set:1,phase:mode==="block"?4:0,locked:false,over:false,meter:0,dir:1,power:0,charging:false,chargeT0:0,rally:0,raf:null,ball:{x:.5,y:.8},anim:null,rot:0,t0:performance.now()};
 root.innerHTML=`<div class="pe-match">
 <div class="pe-match-top"><div class="pe-score" aria-live="polite">
 <span class="pe-team salwa">سلوى <b id="pmSalwa">0</b></span>
@@ -86,10 +86,10 @@ root.innerHTML=`<div class="pe-match">
 <span class="pe-team haw">حولي <b id="pmHaw">0</b></span></div>
 <p class="pe-match-msg" id="pmMsg" aria-live="polite"></p></div>
 <div class="pe-court-wrap"><canvas id="pmCv" width="960" height="560" role="img" aria-label="ملعب كرة طائرة سماوي فاتح، لاعبات ببنطرون طويل يؤدين مهارات الإرسال والاستقبال والإعداد والهجوم والصد بحركة الجسم"></canvas></div>
-<div class="pe-meter" aria-hidden="true"><div class="pe-meter-track"><span class="pe-meter-zone"></span><span class="pe-meter-needle" id="pmNeedle"></span></div><small>مؤشر التوقيت: المنطقة الذهبية تنفيذ ممتاز</small></div>
+<div class="pe-meter" aria-hidden="true"><div class="pe-meter-track"><span class="pe-meter-zone"></span><span class="pe-meter-needle" id="pmNeedle"></span></div><small>مؤشر التوقيت: المنطقة الذهبية تنفيذ ممتاز</small><div class="pe-power-track" aria-hidden="true"><span class="pe-power-zone"></span><span class="pe-power-fill" id="pmPower"></span></div><small>القوة: اضغط مطولاً على زر المهارة ثم اترك — راقب المنطقة الخضراء</small></div>
 <div class="pe-actions" id="pmActions">${PHASES.map((p,i)=>`<button type="button" class="pe-act" data-i="${i}">${p.label}</button>`).join("")}</div>
 <div class="actions"><button type="button" class="btn ghost" id="pmRestart">مباراة جديدة</button><a class="btn ghost" href="#home">الرئيسية</a></div></div>`;
-const cv=root.querySelector("#pmCv"),ctx=cv.getContext("2d"),msgEl=root.querySelector("#pmMsg"),needle=root.querySelector("#pmNeedle"),btns=[...root.querySelectorAll(".pe-act")];
+const cv=root.querySelector("#pmCv"),ctx=cv.getContext("2d"),msgEl=root.querySelector("#pmMsg"),needle=root.querySelector("#pmNeedle"),powerEl=root.querySelector("#pmPower"),btns=[...root.querySelectorAll(".pe-act")];
 function say(t){msgEl.textContent=t;}
 function scoreUI(){root.querySelector("#pmSalwa").textContent=S.score.salwa;root.querySelector("#pmHaw").textContent=S.score.haw;root.querySelector("#pmSet").textContent=S.set;root.querySelector("#pmSets").textContent=S.sets.salwa+"–"+S.sets.haw;}
 function phaseUI(){btns.forEach((b,i)=>{const active=!S.over&&!S.locked&&mode!=="rotation"&&i===S.phase;b.classList.toggle("active",active);b.disabled=!active;});
@@ -200,39 +200,71 @@ function playAction(to,done){
 }
 function loop(now){
  if(S.anim&&now-S.anim.start>=S.anim.dur){const d=S.anim.done;S.anim=null;if(d)d();}
- if(!S.locked&&mode!=="rotation"&&!S.over){S.meter+=S.dir*(1.6+S.set*.25);
+ if(!S.locked&&mode!=="rotation"&&!S.over){S.meter+=S.dir*(1.6+S.set*.25)*(S.charging?.32:1);
   if(S.meter>=100){S.meter=100;S.dir=-1;}if(S.meter<=0){S.meter=0;S.dir=1;}
-  needle.style.insetInlineStart=S.meter+"%";}
+  needle.style.insetInlineStart=S.meter+"%";if(S.charging){const c=((now-S.chargeT0)/9)%200;S.power=c>100?200-c:c;powerEl.style.width=S.power+"%";}}
  draw(now);S.raf=requestAnimationFrame(loop);
 }
-function quality(){const d=Math.abs(S.meter-50);return d<=9?"ممتاز":d<=22?"جيد":"ضعيف";}
-function point(team,why){S.score[team]++;scoreUI();
+const IDEAL={serve:[68,92],receive:[42,68],set:[45,70],attack:[70,94],block:[55,82]};
+function assess(phase){const lo=IDEAL[phase][0],hi=IDEAL[phase][1];
+ const pd=S.power<lo?lo-S.power:S.power>hi?S.power-hi:0;
+ const score=Math.max(0,100-Math.abs(S.meter-50)*1.5-pd*1.15);
+ return{score,q:score>=74?"ممتاز":score>=48?"جيد":"ضعيف",over:S.power>hi+16,under:S.power<lo-16,power:Math.round(S.power)};}
+function point(team,why){S.score[team]++;S.rally=0;S.power=0;powerEl.style.width="0%";scoreUI();
  const target=S.set===5?15:25,lead=Math.abs(S.score.salwa-S.score.haw);
  if((S.score.salwa>=target||S.score.haw>=target)&&lead>=2){
   const winner=S.score.salwa>S.score.haw?"salwa":"haw";S.sets[winner]++;scoreUI();
   if(S.sets[winner]>=3){S.over=true;S.locked=false;phaseUI();say((winner==="salwa"?"فاز فريق سلوى بالمباراة! ":"فاز فريق حولي بالمباراة. ")+why+" اضغط «مباراة جديدة» للعب مرة أخرى.");return;}
-  say("انتهى الشوط "+S.set+" لفريق "+(winner==="salwa"?"سلوى":"حولي")+". "+why);
   S.set++;S.score={salwa:0,haw:0};scoreUI();
- }else say((team==="salwa"?"نقطة لسلوى! ":"نقطة لحولي. ")+why);
- S.phase=mode==="block"?4:(team==="salwa"?0:1);S.locked=false;S.t0=performance.now();phaseUI();if(mode!=="block"&&!S.over)setTimeout(function(){say(team==="salwa"?"فريق سلوى يحتفظ بالإرسال أو يكسبه؛ عند كسب الإرسال يدور الفريق مركزاً باتجاه عقارب الساعة ويرسل اللاعب المنتقل إلى المركز 1.":"فريق حولي يرسل الآن. استعد للاستقبال من أسفل بالساعدين.")},1600);}
+  S.phase=mode==="block"?4:(team==="salwa"?0:1);S.locked=false;S.t0=performance.now();phaseUI();
+  say("انتهى الشوط "+(S.set-1)+" لفريق "+(winner==="salwa"?"سلوى":"حولي")+". "+why+" الشوط "+S.set+" يبدأ الآن"+(S.set===5?" (حاسم، حتى 15 نقطة)":"")+".");return;
+ }
+ S.phase=mode==="block"?4:(team==="salwa"?0:1);S.locked=false;S.t0=performance.now();phaseUI();
+ say((team==="salwa"?"نقطة لسلوى! ":"نقطة لحولي. ")+why+(team==="salwa"?" أرسل من جديد.":" حولي يرسل الآن — استعد للاستقبال بالساعدين."));}
 function act(i){if(S.locked||S.over||i!==S.phase)return;S.locked=true;phaseUI();
- const q=quality(),phase=PHASES[i].id;
- const targets={serve:[.5,.30],receive:[.52,.62],set:[.68,.56],attack:[.72,.30],block:[.5,.36]};
- const fail={serve:[.5,.52],receive:[.2,.92],set:[.3,.92],attack:[.7,.52],block:[.5,.90]};
+ const phase=PHASES[i].id,a=assess(phase),q=a.q;S.rally++;
+ const targets={serve:[.5,.28],receive:[.52,.62],set:[.68,.56],attack:[.74,.26],block:[.5,.34]};
+ const fail={serve:a.over?[.5,.10]:[.5,.52],receive:a.over?[.15,.30]:[.2,.92],set:a.over?[.85,.35]:[.3,.92],attack:a.over?[.85,.08]:[.7,.52],block:[.5,.90]};
+ const failWhy={serve:a.over?"قوة زائدة: خرج الإرسال خارج الملعب.":"قوة أو توقيت غير كافٍ: اصطدم الإرسال بالشبكة.",
+  receive:a.over?"قوة زائدة في الاستقبال: طارت الكرة بعيداً عن المعدّ.":"استقبال ضعيف: سقطت الكرة قبل الوصول للمعدّ.",
+  set:a.over?"إعداد بقوة زائدة: تجاوزت الكرة المهاجم.":"إعداد منخفض: لم تصل الكرة للمهاجم.",
+  attack:a.over?"هجوم بقوة مفرطة: خرجت الكرة خارج الملعب.":"هجوم ضعيف التوقيت: اصطدم بالشبكة أو بالصد.",
+  block:"توقيت أو قوة الصد غير مضبوطة: مرت الكرة بجانب اليدين."};
+ function next(ph,msg){S.phase=ph;S.locked=false;S.t0=performance.now();S.power=0;powerEl.style.width="0%";phaseUI();say(msg);}
  if(mode==="serve"||mode==="block"){const good=q!=="ضعيف";
   playAction(good?targets[phase]:fail[phase],()=>{
-   say(good?("تنفيذ "+q+"! "+(phase==="block"?"صددت الهجمة عند الشبكة بذراعيك الممدودتين.":"ضربت الكرة من أعلى نقطة وتجاوزت الشبكة."))
-    :(phase==="block"?"توقيت الصد غير دقيق، مرت الكرة. ركّز على المنطقة الذهبية وحاول مرة أخرى.":"لم تتجاوز الكرة الشبكة. ركّز على المنطقة الذهبية وحاول مرة أخرى."));
-   S.locked=false;S.t0=performance.now();phaseUI();});return;}
- if(q==="ضعيف"){playAction(fail[phase],()=>point("haw","تنفيذ "+PHASES[i].label+" بتوقيت ضعيف، فذهبت النقطة للخصم."));return;}
+   S.locked=false;S.t0=performance.now();S.power=0;powerEl.style.width="0%";phaseUI();
+   say(good?("تنفيذ "+q+" بقوة "+a.power+"٪! "+(phase==="block"?"صددت الهجمة عند الشبكة بذراعيك الممدودتين.":"ضربت الكرة من أعلى نقطة وتجاوزت الشبكة."))
+    :(failWhy[phase]+" ركّز على المنطقة الذهبية وقوة مضبوطة وحاول مرة أخرى."));});return;}
+ if(q==="ضعيف"){playAction(fail[phase],()=>point("haw",failWhy[phase]));return;}
  playAction(targets[phase],()=>{
-  if(phase==="attack"){
-   if(q==="ممتاز"||Math.random()<.65)point("salwa","هجوم "+q+" من أعلى نقطة حسم التداول.");
-   else{S.phase=4;S.locked=false;S.t0=performance.now();phaseUI();say("صدّ الخصم الهجوم وردّ الكرة! استعد للصد: اقفز ومدّ ذراعيك لأعلى.");}
-  }else if(phase==="block"){point("salwa","حائط صد بتوقيت "+q+" أوقف الهجمة.");}
-  else{S.phase=i+1;S.locked=false;S.t0=performance.now();phaseUI();say("تنفيذ "+q+" في "+PHASES[i].label+". أكمل: "+PHASES[S.phase].hint);}
+  const r=Math.random();
+  if(phase==="serve"){
+   if(q==="ممتاز"&&r<.3)point("salwa","إرسال ساحق بقوة "+a.power+"٪ لم يستطع حولي استقباله!");
+   else next(4,"استقبل حولي الإرسال وأعدّ وهاجم — استعد للصد: اقفز ومدّ ذراعيك لأعلى فوق الشبكة.");
+  }else if(phase==="receive"){
+   next(2,"استقبال "+q+" بالساعدين نحو المعدّ. أكمل الإعداد: اليدان فوق الجبهة.");
+  }else if(phase==="set"){
+   next(3,"إعداد "+q+" عالٍ أمام الشبكة. اهجم من أعلى نقطة!");
+  }else if(phase==="attack"){
+   const kill=q==="ممتاز"?.78:.55;
+   if(r<kill)point("salwa","هجوم "+q+" بقوة "+a.power+"٪ من أعلى نقطة حسم التداول!");
+   else if(r<kill+.12)next(1,"صدّ حولي الهجوم وردّ الكرة لملعبك — ادفعها بالساعدين من أسفل!");
+   else next(4,"دافع حولي عن الهجوم وردّ بهجمة مضادة — استعد للصد!");
+  }else if(phase==="block"){
+   const stuff=q==="ممتاز"?.72:.42;
+   if(r<stuff)point("salwa","حائط صد بتوقيت "+q+" أوقف الهجمة عند الشبكة!");
+   else if(r<stuff+.18)point("haw","لمست الكرة يدي الصد وخرجت خارج الملعب — نقطة لحولي، والتداول التالي يبدأ من جديد.");
+   else next(1,"غطّى حولي خلف الصد وأعاد الكرة — استقبلها بالساعدين وأكمل التداول!");
+  }
  });}
-btns.forEach(b=>b.onclick=()=>act(+b.dataset.i));
+btns.forEach(b=>{
+ b.addEventListener("pointerdown",e=>{if(b.disabled)return;e.preventDefault();S.charging=true;S.chargeT0=performance.now();S.power=0;powerEl.style.width="0%";try{b.setPointerCapture(e.pointerId);}catch(_){}});
+ b.addEventListener("pointerup",()=>{if(!S.charging)return;S.charging=false;act(+b.dataset.i);});
+ b.addEventListener("pointercancel",()=>{S.charging=false;S.power=0;powerEl.style.width="0%";});
+ b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat&&!b.disabled){e.preventDefault();S.charging=true;S.chargeT0=performance.now();S.power=0;}});
+ b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(S.charging){S.charging=false;act(+b.dataset.i);}}});
+});
 root.querySelector("#pmRestart").onclick=()=>{if(S.raf)cancelAnimationFrame(S.raf);mount(root,mode);};
 scoreUI();phaseUI();S.raf=requestAnimationFrame(loop);}
 return{mount};})();

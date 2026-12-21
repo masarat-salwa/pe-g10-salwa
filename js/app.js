@@ -252,6 +252,7 @@
       <article class="skill-lesson" id="${uid}">
         <h2>${s.n}. ${s.title} <span class="muted">ص ${s.page}</span></h2>
         <p class="pe-skill-intro">${s.concept}</p>
+        ${({serve_over:"serve",serve_under:"serve",receive:"receive",spike:"attack",block:"block"})[s.id] ? `<figure class="pe-posture"><img src="assets/postures/${({serve_over:"serve",serve_under:"serve",receive:"receive",spike:"attack",block:"block"})[s.id]}.webp" alt="وضعية ${s.title} — لاعبة مرسومة ببنطلون طويل على ملعب سماوي فاتح" loading="lazy"><figcaption>الوضعية الصحيحة: ${s.title} — مرّر للأسفل لتشاهد الحركة خطوة خطوة</figcaption></figure>` : ""}
         ${scrub ? PEScrub.html(s.id, s.title) : `<div class="pe-skill-scroll">
           <figure class="pe-skill-sticky"><img class="pe-skill-img" src="${steps[0]?steps[0].img:""}" alt="حركة ${s.title} خطوة خطوة"></figure>
           <div class="pe-skill-steps">
