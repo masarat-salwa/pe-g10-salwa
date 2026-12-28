@@ -1,8 +1,215 @@
-const CACHE='pe-g10-v9';
-const CORE=['css/home2.css', 'js/home2.js', 'assets/home2/court-bg.webp', 'assets/home2/court-net.webp', 'assets/home2/ball.png', 'privacy.html', 'privacy.js', './', 'assets/img/logo.png', 'css/fonts.css', 'css/style.css', 'fonts/cairo.ttf', 'fonts/changa.ttf', 'fonts/tajawal-bold.ttf', 'fonts/tajawal-medium.ttf', 'fonts/tajawal-regular.ttf', 'index.html', 'js/app.js', 'js/data.js', 'js/games.js', 'js/sim.js', 'plan.html', "css/scrub.css", "js/scrub-data.js", "js/scrub.js", "assets/scrub/block/f00.webp", "assets/scrub/block/f01.webp", "assets/scrub/block/f02.webp", "assets/scrub/block/f03.webp", "assets/scrub/block/f04.webp", "assets/scrub/block/f05.webp", "assets/scrub/block/f06.webp", "assets/scrub/block/f07.webp", "assets/scrub/block/f08.webp", "assets/scrub/block/f09.webp", "assets/scrub/block/f10.webp", "assets/scrub/block/f11.webp", "assets/scrub/block/f12.webp", "assets/scrub/block/f13.webp", "assets/scrub/block/f14.webp", "assets/scrub/block/f15.webp", "assets/scrub/block/f16.webp", "assets/scrub/block/f17.webp", "assets/scrub/block/f18.webp", "assets/scrub/block/f19.webp", "assets/scrub/block/f20.webp", "assets/scrub/block/f21.webp", "assets/scrub/block/f22.webp", "assets/scrub/block/f23.webp", "assets/scrub/block/f24.webp", "assets/scrub/block/f25.webp", "assets/scrub/block/f26.webp", "assets/scrub/block/f27.webp", "assets/scrub/block/f28.webp", "assets/scrub/block/f29.webp", "assets/scrub/block/f30.webp", "assets/scrub/block/f31.webp", "assets/scrub/block/f32.webp", "assets/scrub/block/f33.webp", "assets/scrub/block/f34.webp", "assets/scrub/block/f35.webp", "assets/scrub/block/f36.webp", "assets/scrub/block/f37.webp", "assets/scrub/block/f38.webp", "assets/scrub/block/f39.webp", "assets/scrub/defense/f00.webp", "assets/scrub/defense/f01.webp", "assets/scrub/defense/f02.webp", "assets/scrub/defense/f03.webp", "assets/scrub/defense/f04.webp", "assets/scrub/defense/f05.webp", "assets/scrub/defense/f06.webp", "assets/scrub/defense/f07.webp", "assets/scrub/defense/f08.webp", "assets/scrub/defense/f09.webp", "assets/scrub/defense/f10.webp", "assets/scrub/defense/f11.webp", "assets/scrub/defense/f12.webp", "assets/scrub/defense/f13.webp", "assets/scrub/defense/f14.webp", "assets/scrub/defense/f15.webp", "assets/scrub/defense/f16.webp", "assets/scrub/defense/f17.webp", "assets/scrub/defense/f18.webp", "assets/scrub/defense/f19.webp", "assets/scrub/defense/f20.webp", "assets/scrub/defense/f21.webp", "assets/scrub/defense/f22.webp", "assets/scrub/defense/f23.webp", "assets/scrub/defense/f24.webp", "assets/scrub/defense/f25.webp", "assets/scrub/defense/f26.webp", "assets/scrub/defense/f27.webp", "assets/scrub/defense/f28.webp", "assets/scrub/defense/f29.webp", "assets/scrub/defense/f30.webp", "assets/scrub/defense/f31.webp", "assets/scrub/defense/f32.webp", "assets/scrub/defense/f33.webp", "assets/scrub/defense/f34.webp", "assets/scrub/defense/f35.webp", "assets/scrub/defense/f36.webp", "assets/scrub/defense/f37.webp", "assets/scrub/defense/f38.webp", "assets/scrub/defense/f39.webp", "assets/scrub/ready/f00.webp", "assets/scrub/ready/f01.webp", "assets/scrub/ready/f02.webp", "assets/scrub/ready/f03.webp", "assets/scrub/ready/f04.webp", "assets/scrub/ready/f05.webp", "assets/scrub/ready/f06.webp", "assets/scrub/ready/f07.webp", "assets/scrub/ready/f08.webp", "assets/scrub/ready/f09.webp", "assets/scrub/ready/f10.webp", "assets/scrub/ready/f11.webp", "assets/scrub/ready/f12.webp", "assets/scrub/ready/f13.webp", "assets/scrub/ready/f14.webp", "assets/scrub/ready/f15.webp", "assets/scrub/ready/f16.webp", "assets/scrub/ready/f17.webp", "assets/scrub/ready/f18.webp", "assets/scrub/ready/f19.webp", "assets/scrub/ready/f20.webp", "assets/scrub/receive/f00.webp", "assets/scrub/receive/f01.webp", "assets/scrub/receive/f02.webp", "assets/scrub/receive/f03.webp", "assets/scrub/receive/f04.webp", "assets/scrub/receive/f05.webp", "assets/scrub/receive/f06.webp", "assets/scrub/receive/f07.webp", "assets/scrub/receive/f08.webp", "assets/scrub/receive/f09.webp", "assets/scrub/receive/f10.webp", "assets/scrub/receive/f11.webp", "assets/scrub/receive/f12.webp", "assets/scrub/receive/f13.webp", "assets/scrub/receive/f14.webp", "assets/scrub/receive/f15.webp", "assets/scrub/receive/f16.webp", "assets/scrub/receive/f17.webp", "assets/scrub/receive/f18.webp", "assets/scrub/receive/f19.webp", "assets/scrub/receive/f20.webp", "assets/scrub/receive/f21.webp", "assets/scrub/receive/f22.webp", "assets/scrub/receive/f23.webp", "assets/scrub/receive/f24.webp", "assets/scrub/receive/f25.webp", "assets/scrub/receive/f26.webp", "assets/scrub/receive/f27.webp", "assets/scrub/receive/f28.webp", "assets/scrub/receive/f29.webp", "assets/scrub/receive/f30.webp", "assets/scrub/receive/f31.webp", "assets/scrub/receive/f32.webp", "assets/scrub/receive/f33.webp", "assets/scrub/receive/f34.webp", "assets/scrub/receive/f35.webp", "assets/scrub/receive/f36.webp", "assets/scrub/receive/f37.webp", "assets/scrub/receive/f38.webp", "assets/scrub/receive/f39.webp", "assets/scrub/receive/f40.webp", "assets/scrub/receive/f41.webp", "assets/scrub/receive/f42.webp", "assets/scrub/receive/f43.webp", "assets/scrub/receive/f44.webp", "assets/scrub/receive/f45.webp", "assets/scrub/receive/f46.webp", "assets/scrub/receive/f47.webp", "assets/scrub/receive/f48.webp", "assets/scrub/receive/f49.webp", "assets/scrub/receive/f50.webp", "assets/scrub/receive/f51.webp", "assets/scrub/receive/f52.webp", "assets/scrub/receive/f53.webp", "assets/scrub/receive/f54.webp", "assets/scrub/receive/f55.webp", "assets/scrub/receive/f56.webp", "assets/scrub/receive/f57.webp", "assets/scrub/receive/f58.webp", "assets/scrub/receive/f59.webp", "assets/scrub/receive/f60.webp", "assets/scrub/receive/f61.webp", "assets/scrub/receive/f62.webp", "assets/scrub/receive/f63.webp", "assets/scrub/receive/f64.webp", "assets/scrub/receive/f65.webp", "assets/scrub/receive/f66.webp", "assets/scrub/receive/f67.webp", "assets/scrub/receive/f68.webp", "assets/scrub/receive/f69.webp", "assets/scrub/receive/f70.webp", "assets/scrub/receive/f71.webp", "assets/scrub/receive/f72.webp", "assets/scrub/serve_over/f00.webp", "assets/scrub/serve_over/f01.webp", "assets/scrub/serve_over/f02.webp", "assets/scrub/serve_over/f03.webp", "assets/scrub/serve_over/f04.webp", "assets/scrub/serve_over/f05.webp", "assets/scrub/serve_over/f06.webp", "assets/scrub/serve_over/f07.webp", "assets/scrub/serve_over/f08.webp", "assets/scrub/serve_over/f09.webp", "assets/scrub/serve_over/f10.webp", "assets/scrub/serve_over/f11.webp", "assets/scrub/serve_over/f12.webp", "assets/scrub/serve_over/f13.webp", "assets/scrub/serve_over/f14.webp", "assets/scrub/serve_over/f15.webp", "assets/scrub/serve_over/f16.webp", "assets/scrub/serve_over/f17.webp", "assets/scrub/serve_over/f18.webp", "assets/scrub/serve_over/f19.webp", "assets/scrub/serve_over/f20.webp", "assets/scrub/serve_over/f21.webp", "assets/scrub/serve_over/f22.webp", "assets/scrub/serve_over/f23.webp", "assets/scrub/serve_over/f24.webp", "assets/scrub/serve_over/f25.webp", "assets/scrub/serve_over/f26.webp", "assets/scrub/serve_over/f27.webp", "assets/scrub/serve_over/f28.webp", "assets/scrub/serve_over/f29.webp", "assets/scrub/serve_over/f30.webp", "assets/scrub/serve_over/f31.webp", "assets/scrub/serve_over/f32.webp", "assets/scrub/serve_over/f33.webp", "assets/scrub/serve_over/f34.webp", "assets/scrub/serve_over/f35.webp", "assets/scrub/serve_over/f36.webp", "assets/scrub/serve_over/f37.webp", "assets/scrub/serve_over/f38.webp", "assets/scrub/serve_over/f39.webp", "assets/scrub/set/f00.webp", "assets/scrub/set/f01.webp", "assets/scrub/set/f02.webp", "assets/scrub/set/f03.webp", "assets/scrub/set/f04.webp", "assets/scrub/set/f05.webp", "assets/scrub/set/f06.webp", "assets/scrub/set/f07.webp", "assets/scrub/set/f08.webp", "assets/scrub/set/f09.webp", "assets/scrub/set/f10.webp", "assets/scrub/set/f11.webp", "assets/scrub/set/f12.webp", "assets/scrub/set/f13.webp", "assets/scrub/set/f14.webp", "assets/scrub/set/f15.webp", "assets/scrub/set/f16.webp", "assets/scrub/set/f17.webp", "assets/scrub/set/f18.webp", "assets/scrub/set/f19.webp", "assets/scrub/set/f20.webp", "assets/scrub/set/f21.webp", "assets/scrub/set/f22.webp", "assets/scrub/set/f23.webp", "assets/scrub/set/f24.webp", "assets/scrub/set/f25.webp", "assets/scrub/set/f26.webp", "assets/scrub/set/f27.webp", "assets/scrub/set/f28.webp", "assets/scrub/set/f29.webp", "assets/scrub/set/f30.webp", "assets/scrub/set/f31.webp", "assets/scrub/set/f32.webp", "assets/scrub/set/f33.webp", "assets/scrub/set/f34.webp", "assets/scrub/set/f35.webp", "assets/scrub/set/f36.webp", "assets/scrub/set/f37.webp", "assets/scrub/set/f38.webp", "assets/scrub/set/f39.webp", "assets/scrub/set/f40.webp", "assets/scrub/set/f41.webp", "assets/scrub/set/f42.webp", "assets/scrub/spike/f00.webp", "assets/scrub/spike/f01.webp", "assets/scrub/spike/f02.webp", "assets/scrub/spike/f03.webp", "assets/scrub/spike/f04.webp", "assets/scrub/spike/f05.webp", "assets/scrub/spike/f06.webp", "assets/scrub/spike/f07.webp", "assets/scrub/spike/f08.webp", "assets/scrub/spike/f09.webp", "assets/scrub/spike/f10.webp", "assets/scrub/spike/f11.webp", "assets/scrub/spike/f12.webp", "assets/scrub/spike/f13.webp", "assets/scrub/spike/f14.webp", "assets/scrub/spike/f15.webp", "assets/scrub/spike/f16.webp", "assets/scrub/spike/f17.webp", "assets/scrub/spike/f18.webp", "assets/scrub/spike/f19.webp", "assets/scrub/spike/f20.webp", "assets/scrub/spike/f21.webp", "assets/scrub/spike/f22.webp", "assets/scrub/spike/f23.webp", "assets/scrub/spike/f24.webp", "assets/scrub/spike/f25.webp", "assets/scrub/spike/f26.webp", "assets/scrub/spike/f27.webp", "assets/scrub/spike/f28.webp", "assets/scrub/spike/f29.webp", "assets/scrub/spike/f30.webp", "assets/scrub/spike/f31.webp", "assets/scrub/spike/f32.webp", "assets/scrub/spike/f33.webp", "assets/scrub/spike/f34.webp", "assets/scrub/spike/f35.webp", "assets/scrub/spike/f36.webp", "assets/scrub/spike/f37.webp", "assets/scrub/spike/f38.webp", "assets/scrub/spike/f39.webp"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-if(r.mode==="navigate"){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match("./"))));return}
-if(r.headers.has("range")){e.respondWith(caches.match(r.url).then(m=>{if(m)return m;fetch(r.url).then(res=>{if(res.ok&&res.status===200)caches.open(CACHE).then(c=>c.put(r.url,res))}).catch(()=>{});return fetch(r)}));return}
-e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&res.status===200){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})))});
+/* salwa-offline v1 (2026-12-28) — offline support for pe-g10-salwa
+   Core (HTML/CSS/JS/fonts/logo) is precached on install so the site structure
+   and text content open with no network. Images/audio/video/PDF are cached
+   at runtime only after the visitor actually loads them.
+   Limits: runtime cache keeps at most 700 visited media files, each at most
+   10 MB; older entries are dropped first. The browser may evict earlier
+   under storage pressure.
+   Updates never freeze: pages and code are network-first (fresh copy when
+   online, cache only as fallback), media is cache-first, and this worker
+   activates immediately (skipWaiting + clients.claim). */
+const REPO = 'pe-g10-salwa';
+const VERSION = 'v1-20261228';
+const CORE_CACHE = REPO + '-core-' + VERSION;
+const RUNTIME_CACHE = REPO + '-runtime-' + VERSION;
+const LEGACY_PREFIXES = ["pe-g10-"];
+const PORTAL_ONLY = false;
+const MAX_RUNTIME_ENTRIES = 700;
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const CORE = [
+ "./",
+ "assets/img/logo.png",
+ "css/fonts.css",
+ "css/home2.css",
+ "css/scrub.css",
+ "css/style.css",
+ "fonts/cairo.ttf",
+ "fonts/changa.ttf",
+ "fonts/tajawal-bold.ttf",
+ "fonts/tajawal-medium.ttf",
+ "fonts/tajawal-regular.ttf",
+ "index.html",
+ "js/app.js",
+ "js/data.js",
+ "js/games.js",
+ "js/home2.js",
+ "js/scrub-data.js",
+ "js/scrub.js",
+ "js/sim.js",
+ "plan.html",
+ "privacy.html",
+ "privacy.js"
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil((async () => {
+    const cache = await caches.open(CORE_CACHE);
+    await Promise.all(CORE.map(async (u) => {
+      try {
+        const res = await fetch(u, { cache: 'reload' });
+        if (res && res.ok) await cache.put(u, res);
+      } catch (err) { /* one missing file must not block offline for the rest */ }
+    }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const keep = [CORE_CACHE, RUNTIME_CACHE];
+    const names = await caches.keys();
+    await Promise.all(names.filter((n) => {
+      if (keep.indexOf(n) !== -1) return false;
+      // Only this site's own caches: every Salwa site shares one origin,
+      // so deleting other names would wipe the other books' offline data.
+      return n.indexOf(REPO + '-') === 0 ||
+        LEGACY_PREFIXES.some((p) => n.indexOf(p) === 0);
+    }).map((n) => caches.delete(n)));
+    if (self.navigator && navigator.storage && navigator.storage.persist) {
+      try { await navigator.storage.persist(); } catch (err) {}
+    }
+    await self.clients.claim();
+  })());
+});
+
+async function matchOwn(req) {
+  for (const name of [CORE_CACHE, RUNTIME_CACHE]) {
+    const cache = await caches.open(name);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+  }
+  return null;
+}
+
+async function trimRuntime(cache) {
+  const keys = await cache.keys();
+  const excess = keys.length - MAX_RUNTIME_ENTRIES;
+  for (let i = 0; i < excess; i++) await cache.delete(keys[i]);
+}
+
+async function putRuntime(req, res) {
+  try {
+    if (!res || !res.ok || res.status !== 200) return;
+    const len = Number(res.headers.get('content-length') || 0);
+    if (len > MAX_FILE_BYTES) return;
+    const cache = await caches.open(RUNTIME_CACHE);
+    if (!len) {
+      const blob = await res.clone().blob();
+      if (blob.size > MAX_FILE_BYTES) return;
+    }
+    await cache.put(req, res.clone());
+    await trimRuntime(cache);
+  } catch (err) {}
+}
+
+async function cacheFullCopy(url) {
+  try {
+    if (await matchOwn(url)) return;
+    const res = await fetch(url);
+    await putRuntime(url, res);
+  } catch (err) {}
+}
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+  ]);
+}
+
+async function networkFirst(e, req, isNavigate) {
+  try {
+    const res = await withTimeout(fetch(req), isNavigate ? 6000 : 4000);
+    if (res && res.ok) {
+      const copy = res.clone();
+      e.waitUntil(caches.open(CORE_CACHE).then((c) => c.put(req, copy)).catch(() => {}));
+    }
+    return res;
+  } catch (err) {
+    const hit = await matchOwn(req);
+    if (hit) return hit;
+    if (isNavigate) {
+      const home = (await matchOwn('./index.html')) || (await matchOwn('./'));
+      if (home) return home;
+    }
+    throw err;
+  }
+}
+
+async function cacheFirst(e, req) {
+  const hit = await matchOwn(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  e.waitUntil(putRuntime(req, res.clone()));
+  return res;
+}
+
+async function rangeResponse(hit, rangeHeader) {
+  const blob = await hit.blob();
+  const m = /bytes=(\d*)-(\d*)/.exec(rangeHeader || '');
+  let start = m && m[1] ? Number(m[1]) : 0;
+  let end = m && m[2] ? Number(m[2]) : blob.size - 1;
+  if (m && !m[1] && m[2]) { start = Math.max(0, blob.size - Number(m[2])); end = blob.size - 1; }
+  end = Math.min(end, blob.size - 1);
+  if (start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + blob.size } });
+  }
+  const slice = blob.slice(start, end + 1);
+  return new Response(slice, {
+    status: 206,
+    headers: {
+      'Content-Type': hit.headers.get('content-type') || 'application/octet-stream',
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + blob.size,
+      'Content-Length': String(slice.size),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  let url;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.origin !== location.origin) return;
+  if (PORTAL_ONLY) {
+    // The portal worker sits at the origin root, above every book site.
+    // Handle only the portal's own paths; book paths belong to each book's
+    // own worker (or the network until that worker is installed).
+    const p = url.pathname;
+    const own = p === '/' || p === '/index.html' || p === '/regulation.html' ||
+      p === '/privacy.html' || p === '/privacy.js' || p.indexOf('/assets/') === 0;
+    if (!own) return;
+  }
+  if (req.headers.has('range')) {
+    e.respondWith((async () => {
+      const hit = await matchOwn(req);
+      if (hit) return rangeResponse(hit, req.headers.get('range'));
+      const res = await fetch(req);
+      e.waitUntil(cacheFullCopy(req.url));
+      return res;
+    })());
+    return;
+  }
+  const isNavigate = req.mode === 'navigate';
+  const isCode = /\.(?:html?|css|js|json|webmanifest)$/i.test(url.pathname) ||
+    url.pathname.endsWith('/');
+  e.respondWith(isNavigate || isCode ? networkFirst(e, req, isNavigate) : cacheFirst(e, req));
+});
+
+self.addEventListener('message', (e) => {
+  const data = e.data || {};
+  if (data.type !== 'salwa-warm' || !Array.isArray(data.urls)) return;
+  // First visit: page media loaded before this worker took control.
+  // Warm the runtime cache with what the page actually used.
+  e.waitUntil((async () => {
+    for (const u of data.urls.slice(0, 300)) {
+      try {
+        const url = new URL(u);
+        if (url.origin !== location.origin) continue;
+        if (PORTAL_ONLY && url.pathname.indexOf('/assets/') !== 0) continue;
+        await cacheFullCopy(url.href);
+      } catch (err) {}
+    }
+  })());
+});
